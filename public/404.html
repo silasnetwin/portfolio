@@ -4,14 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#F7F7F8" />
-    <title>Seite nicht gefunden — Silas</title>
+    <meta name="theme-color" content="#F5F5F7" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Seite nicht gefunden — silasnetwin</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#141416' : '#F5F5F7');
+        } catch {}
+      })();
+    </script>
     <style>
-      :root { --bg:#F7F7F8; --ink:#171719; --muted:#5E5E66; --line:#E4E4E7; --white:#fff; }
+      :root { --bg:#F5F5F7; --ink:#171719; --muted:#6A6A72; --line:#E7E7EA; --surface:#FFFFFF; --on-ink:#FFFFFF; --code:#D4D4D8; }
+      .dark { --bg:#141416; --ink:#F0F0F2; --muted:#A1A1AA; --line:#2A2A2E; --surface:#1C1C1F; --on-ink:#141416; --code:#2A2A2E; }
       * { box-sizing: border-box; }
       html, body { min-height: 100%; }
-      body { margin:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; transition: background-color .22s ease, color .22s ease; }
       .shell { width:min(76rem, calc(100% - 2.5rem)); margin-inline:auto; }
       header { border-bottom:1px solid var(--line); }
       .bar { height:4.5rem; display:flex; align-items:center; justify-content:space-between; }
@@ -24,14 +39,15 @@
       p { margin:1.25rem 0 0; max-width:34rem; font-size:1.0625rem; line-height:1.65; color:var(--muted); }
       .actions { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:2rem; }
       .btn { display:inline-flex; align-items:center; justify-content:center; height:3rem; padding:0 1.5rem; border-radius:999px; font-size:0.9375rem; font-weight:500; text-decoration:none; transition:background-color .2s,border-color .2s,color .2s; }
-      .btn-primary { background:var(--ink); color:#fff; border:1px solid var(--ink); }
-      .btn-primary:hover { background:#2a2a2e; }
+      .btn-primary { background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); }
+      .btn-primary:hover { opacity:.9; }
       .btn-secondary { background:transparent; color:var(--ink); border:1px solid var(--line); }
-      .btn-secondary:hover { background:var(--white); border-color:#d4d4d8; }
-      .code { font-size: clamp(6rem, 16vw, 12rem); line-height:0.85; letter-spacing:-0.06em; font-weight:550; color:#d4d4d8; }
+      .btn-secondary:hover { background:var(--surface); border-color:var(--muted); }
+      .code { font-size: clamp(6rem, 16vw, 12rem); line-height:0.85; letter-spacing:-0.06em; font-weight:550; color:var(--code); }
       footer { border-top:1px solid var(--line); padding:2rem 0; color:var(--muted); font-size:0.875rem; }
       .foot { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-      a:focus-visible { outline:2px solid #2563eb; outline-offset:3px; border-radius:4px; }
+      a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:4px; }
+      @media (prefers-reduced-motion: reduce) { body,.btn { transition:none; } }
     </style>
   </head>
   <body>
@@ -57,7 +73,7 @@
     </main>
     <footer>
       <div class="shell foot">
-        <span>© 2026 Silas</span>
+        <span>© 2026 silasnetwin</span>
         <span>portfolio.silasnet.win</span>
       </div>
     </footer>

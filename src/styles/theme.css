@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
@@ -14,11 +16,33 @@
   --color-line-strong: #d8d8dc;
   --color-dark: #161618;
   --color-dark-2: #1f1f22;
+  --color-on-ink: #ffffff;
+  --color-header-bg: rgba(255, 255, 255, 0.82);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-bg: #141416;
+  --color-surface: #1c1c1f;
+  --color-surface-alt: #242428;
+  --color-ink: #f0f0f2;
+  --color-muted: #a1a1aa;
+  --color-soft: #8a8a93;
+  --color-line: #2a2a2e;
+  --color-line-strong: #3a3a40;
+  --color-dark: #202024;
+  --color-dark-2: #28282d;
+  --color-on-ink: #141416;
+  --color-header-bg: rgba(20, 20, 22, 0.82);
 }
 
 @layer base {
   :root {
     color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
   }
 
   html {
@@ -36,15 +60,20 @@
     background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
   }
 
   ::selection {
-    background: #171719;
-    color: #fff;
+    background: var(--color-ink);
+    color: var(--color-bg);
   }
 
   :focus-visible {
-    outline: 2px solid #171719;
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -131,8 +160,8 @@
   .media-frame {
     overflow: hidden;
     border-radius: 1.5rem;
-    border: 1px solid rgba(23,23,25,0.08);
-    background: #efeff2;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-alt);
   }
 
   .media-frame img {

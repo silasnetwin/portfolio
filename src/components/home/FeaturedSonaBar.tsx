@@ -7,7 +7,7 @@ export function FeaturedSonaBar() {
     <section id="sonabar" className="pb-20 sm:pb-28 lg:pb-32">
       <div className="shell-wide">
         <Reveal>
-          <div className="overflow-hidden rounded-[2rem] bg-dark text-white">
+          <div className="overflow-hidden rounded-[2rem] bg-dark text-white dark:border dark:border-line">
             <div className="grid lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
               <div className="flex flex-col justify-between p-8 sm:p-10 lg:p-12 xl:p-14">
                 <div>

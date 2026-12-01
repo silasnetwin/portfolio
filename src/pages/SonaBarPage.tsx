@@ -34,7 +34,7 @@ export function SonaBarPage() {
                       href={page.primaryCta.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#2a2a2e]"
+                      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-on-ink transition-colors hover:opacity-90"
                     >
                       {page.primaryCta.label} <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
@@ -64,7 +64,7 @@ export function SonaBarPage() {
             <div className="grid gap-4 md:grid-cols-3">
               {page.highlights.map((h, i) => (
                 <Reveal key={h.title} delay={i * 0.04}>
-                  <div className="rounded-[1.5rem] border border-line bg-white p-7">
+                  <div className="rounded-[1.5rem] border border-line bg-surface p-7">
                     <p className="label mb-4">0{i + 1}</p>
                     <h2 className="text-xl font-[550] tracking-[-0.02em] text-ink">{h.title}</h2>
                     <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{h.description}</p>

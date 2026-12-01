@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
 import { Logo } from '@/components/ui/Logo'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
 
@@ -35,7 +36,7 @@ export function Header() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-on-ink"
       >
         Zum Inhalt springen
       </a>
@@ -45,7 +46,7 @@ export function Header() {
           className={cn(
             'mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border px-4 sm:px-5 transition-[background-color,border-color,box-shadow] duration-300',
             scrolled || open
-              ? 'border-line/80 bg-white/82 shadow-[0_1px_0_rgba(23,23,25,0.03)] backdrop-blur-xl'
+              ? 'border-line/80 bg-header-bg shadow-[0_1px_0_rgba(23,23,25,0.03)] backdrop-blur-xl dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]'
               : 'border-transparent bg-transparent',
           )}
         >
@@ -66,26 +67,30 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-2 md:flex">
+            <ThemeToggle />
             <a
               href={contactHref}
               {...(contactExternal ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-              className="inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-[#2a2a2e]"
+              className="inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-medium text-on-ink transition-colors hover:opacity-90"
             >
               Kontakt
             </a>
           </div>
 
-          <button
-            type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-alt md:hidden"
-            aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-alt"
+              aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </header>
       </div>
 
