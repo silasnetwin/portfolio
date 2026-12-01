@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Silas">
+  <rect width="80" height="80" rx="19" fill="#16130E" />
+  <path
+    d="M52 27H35a9 9 0 0 0 0 18h10a9 9 0 0 1 0 18H28"
+    fill="none"
+    stroke="#F5F1E9"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="58" cy="22" r="4" fill="#D7F24F" />
+</svg>
