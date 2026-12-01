@@ -1,23 +1,29 @@
 import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
-import { EASE, revealViewport } from '@/lib/motion'
+import { EASE } from '@/lib/motion'
 
-interface RevealProps {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 20,
+}: {
   children: ReactNode
   className?: string
   delay?: number
-}
+  y?: number
+}) {
+  const reduce = useReducedMotion()
+  if (reduce) return <div className={className}>{children}</div>
 
-/** Subtle scroll-in. MotionConfig disables the transform under reduced motion. */
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={revealViewport}
-      transition={{ duration: 0.55, ease: EASE, delay }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.65, ease: EASE, delay }}
     >
       {children}
     </motion.div>

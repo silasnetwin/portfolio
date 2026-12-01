@@ -1,100 +1,240 @@
-export type StatusTone = 'active' | 'quiet' | 'outline'
-export type ArtTone = 'ink' | 'sand' | 'sage' | 'sky' | 'clay'
-export type ArtPattern = 'grid' | 'contour' | 'stripes' | 'arcs' | 'bars'
+export type ProjectStatus = 'in-development' | 'active' | 'concept' | 'paused'
 
 export interface ProjectLink {
   label: string
   href: string
-  kind?: 'github' | 'website'
+  external?: boolean
+}
+
+export interface ProjectVisual {
+  src: string
+  alt: string
+  width?: number
+  height?: number
+}
+
+export interface ProductSection {
+  id: string
+  eyebrow: string
+  title: string
+  description: string
+  bullets?: string[]
+  visual?: ProjectVisual
 }
 
 export interface Project {
-  id: string
-  index: string
+  slug: string
   name: string
-  kind: string
+  category: string
+  status: ProjectStatus
+  statusLabel: string
+  tagline: string
   summary: string
+  featured: boolean
+  published: boolean
   tech: string[]
-  status: {
-    label: string
-    tone: StatusTone
-  }
-  art: {
-    initials: string
-    tone: ArtTone
-    pattern: ArtPattern
-    caption: string
-  }
-  /** Only render links that actually exist. Never invent a project URL. */
   links: ProjectLink[]
-  /** `wide` occupies 7 columns, `half` 5, `third` 4 on the desktop bento. */
-  layout: 'wide' | 'half' | 'third'
+  cardVisual?: ProjectVisual
+  productPage?: {
+    path: string
+    eyebrow: string
+    headline: string
+    intro: string
+    primaryCta?: ProjectLink
+    secondaryCta?: ProjectLink
+    heroVisual: ProjectVisual
+    highlights: { title: string; description: string }[]
+    sections: ProductSection[]
+    facts: { label: string; value: string }[]
+    privacyNote: string
+    closingTitle: string
+    closingText: string
+  }
 }
 
 export const projects: Project[] = [
   {
-    id: 'sonabar',
-    index: '01',
+    slug: 'sonabar',
     name: 'SonaBar',
-    kind: 'Windows desktop app',
+    category: 'Windows App',
+    status: 'in-development',
+    statusLabel: 'In Entwicklung',
+    tagline: 'Private, lokale Diktierung für Windows.',
     summary:
-      'A desktop companion for Windows — an ongoing experiment in building native software that feels quiet, quick and genuinely useful.',
-    tech: ['C#', '.NET', 'Windows'],
-    status: { label: 'In development', tone: 'active' },
-    art: { initials: 'SB', tone: 'ink', pattern: 'bars', caption: 'DESKTOP / 01' },
-    links: [],
-    layout: 'wide',
+      'SonaBar verwandelt Sprache lokal in Text. Eine native Windows-App, gebaut für ruhige, private Diktierung.',
+    featured: true,
+    published: true,
+    tech: ['C#', 'WPF', '.NET', 'Windows'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/SonaBar',
+        external: true,
+      },
+    ],
+    cardVisual: {
+      src: '/images/sonabar/home-light.png',
+      alt: 'SonaBar Desktop-App',
+      width: 1200,
+      height: 750,
+    },
+    productPage: {
+      path: '/sonabar/',
+      eyebrow: 'Windows App',
+      headline: 'Deine Stimme. Lokal als Text.',
+      intro:
+        'SonaBar ist eine private Diktier-App für Windows. Spracherkennung läuft nach der Modell-Einrichtung lokal auf deinem Gerät.',
+      primaryCta: {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/SonaBar',
+        external: true,
+      },
+      secondaryCta: {
+        label: 'Zur Startseite',
+        href: '/',
+      },
+      heroVisual: {
+        src: '/images/sonabar/home-light.png',
+        alt: 'SonaBar auf Windows',
+        width: 1200,
+        height: 750,
+      },
+      highlights: [
+        {
+          title: 'Lokal',
+          description: 'Spracherkennung läuft nach dem Modell-Setup lokal auf deinem PC.',
+        },
+        {
+          title: 'Nativ',
+          description: 'Gebaut als native Windows-App mit C# und WPF.',
+        },
+        {
+          title: 'Privat',
+          description: 'Kein Konto, kein Cloud-Speech-Fallback als Voraussetzung.',
+        },
+      ],
+      sections: [
+        {
+          id: 'diktat',
+          eyebrow: 'Diktat',
+          title: 'Sprechen. Einfügen. Weiterarbeiten.',
+          description:
+            'Shortcut drücken, sprechen, Text im aktiven Feld einfügen. SonaBar bleibt dabei kompakt und im Hintergrund.',
+          visual: {
+            src: '/images/sonabar/home-dark.png',
+            alt: 'SonaBar Diktat-Ansicht im dunklen Theme',
+            width: 1200,
+            height: 750,
+          },
+        },
+        {
+          id: 'workspace',
+          eyebrow: 'Workspace',
+          title: 'Mehr als nur ein Diktierfenster.',
+          description:
+            'History, Insights, Dictionary und Einstellungen leben in einem ruhigen nativen Workspace.',
+          visual: {
+            src: '/images/sonabar/insights-light.png',
+            alt: 'SonaBar Insights',
+            width: 1200,
+            height: 750,
+          },
+        },
+        {
+          id: 'notetaker',
+          eyebrow: 'Notetaker',
+          title: 'Aufnahmen, wenn du sie brauchst.',
+          description:
+            'Notetaker-Sessions werden explizit gestartet. Notizen bleiben lokal, bearbeitbar und durchsuchbar.',
+          visual: {
+            src: '/images/sonabar/notetaker-light.png',
+            alt: 'SonaBar Notetaker',
+            width: 1200,
+            height: 750,
+          },
+        },
+        {
+          id: 'privatsphaere',
+          eyebrow: 'Privatsphäre',
+          title: 'Optional bleibt optional.',
+          description:
+            'Kernfunktionen sind lokal ausgelegt. Optionale Integrationen sind getrennt und nur aktiv, wenn du sie bewusst nutzt.',
+          visual: {
+            src: '/images/sonabar/settings-connectors-light.png',
+            alt: 'SonaBar Einstellungen',
+            width: 1200,
+            height: 750,
+          },
+        },
+      ],
+      facts: [
+        { label: 'Plattform', value: 'Windows' },
+        { label: 'Technik', value: 'C# / WPF / .NET' },
+        { label: 'Speech', value: 'Lokal nach Modell-Setup' },
+        { label: 'Engines', value: 'Parakeet, whisper.cpp' },
+        { label: 'Status', value: 'In Entwicklung' },
+      ],
+      privacyNote:
+        'Kernfunktionen laufen lokal. Optionale Features können externe Dienste nur bei bewusster Konfiguration oder Nutzung kontaktieren.',
+      closingTitle: 'Private Diktierung, gut gemacht.',
+      closingText:
+        'SonaBar ist mein aktuelles Fokusprojekt — eine native Windows-App für ruhige, lokale Spracheingabe.',
+    },
   },
+  // Intern unterstützte Projekte, öffentlich aktuell nicht angezeigt.
   {
-    id: 'clover-valley',
-    index: '02',
+    slug: 'clover-valley',
     name: 'CLOVER VALLEY',
-    kind: 'Roblox farming game',
-    summary:
-      "A Roblox farming game in progress. It's my way into the full Roblox toolchain — the world, the systems, the UI and the details that make a place feel alive.",
-    tech: ['Roblox Studio', 'Luau', 'Game design'],
-    status: { label: 'In development', tone: 'active' },
-    art: { initials: 'CV', tone: 'sage', pattern: 'contour', caption: 'ROBLOX / 02' },
+    category: 'Roblox Game',
+    status: 'in-development',
+    statusLabel: 'In Entwicklung',
+    tagline: 'Ein Farming-Game-Projekt.',
+    summary: 'Roblox-Farming-Projekt in Entwicklung.',
+    featured: false,
+    published: false,
+    tech: ['Roblox Studio', 'Luau'],
     links: [],
-    layout: 'half',
   },
   {
-    id: 'freebuildpractice',
-    index: '03',
+    slug: 'freebuildpractice',
     name: 'FREEBUILDPRACTICE',
-    kind: 'Fortnite UEFN',
-    summary:
-      'A UEFN practice island where I test movement, building and level ideas before they become something bigger.',
-    tech: ['UEFN', 'Verse', 'Level design'],
-    status: { label: 'In development', tone: 'active' },
-    art: { initials: 'FB', tone: 'clay', pattern: 'stripes', caption: 'UEFN / 03' },
+    category: 'UEFN Island',
+    status: 'in-development',
+    statusLabel: 'In Entwicklung',
+    tagline: 'UEFN Practice Island.',
+    summary: 'UEFN Practice Island in Entwicklung.',
+    featured: false,
+    published: false,
+    tech: ['UEFN', 'Verse'],
     links: [],
-    layout: 'third',
   },
   {
-    id: 'homelab',
-    index: '04',
+    slug: 'homelab',
     name: 'Homelab',
-    kind: 'Self-hosted infra',
-    summary:
-      'A small homelab for containers, services and the occasional late-night networking detour. Equal parts utility and curiosity.',
+    category: 'Infrastructure',
+    status: 'active',
+    statusLabel: 'Laufend',
+    tagline: 'Self-hosted Infrastruktur.',
+    summary: 'Self-hosted Infrastruktur und Experimente.',
+    featured: false,
+    published: false,
     tech: ['Linux', 'Proxmox', 'Docker'],
-    status: { label: 'Ongoing', tone: 'quiet' },
-    art: { initials: 'HL', tone: 'sky', pattern: 'grid', caption: 'INFRA / 04' },
     links: [],
-    layout: 'third',
   },
   {
-    id: 'vault',
-    index: '05',
+    slug: 'vault',
     name: 'VAULT',
-    kind: 'Library concept',
-    summary:
-      'A personal digital library concept: one calm place for the things I want to keep, find and come back to.',
-    tech: ['TypeScript', 'React', 'Supabase'],
-    status: { label: 'Concept', tone: 'outline' },
-    art: { initials: 'VT', tone: 'sand', pattern: 'arcs', caption: 'CONCEPT / 05' },
+    category: 'Konzept',
+    status: 'concept',
+    statusLabel: 'Konzept',
+    tagline: 'Digitale Bibliothek.',
+    summary: 'Konzept für eine persönliche digitale Bibliothek.',
+    featured: false,
+    published: false,
+    tech: ['TypeScript', 'React'],
     links: [],
-    layout: 'third',
   },
 ]
+
+export const publishedProjects = projects.filter((p) => p.published)
+export const featuredProject = publishedProjects.find((p) => p.featured) ?? publishedProjects[0]

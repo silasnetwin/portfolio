@@ -1,6 +1,6 @@
 # Silas — Portfolio
 
-Personal portfolio for **Silas (silas9k)**, a developer and digital creator working across web,
+Personal portfolio for **Silas (silasnetwin)**, working across web,
 software, games and self-hosted infrastructure.
 
 The production target is **https://portfolio.silasnet.win**, served as a static site from GitHub
@@ -102,8 +102,7 @@ This site is deliberately factual. Do not add employment history, clients, reven
 testimonials, metrics, project URLs, screenshots or an email address unless they are real and
 verified.
 
-- The GitHub profile is **https://github.com/silasnetwin**. The old `silas9k` profile URL does not
-  resolve; `silas9k` is kept only as the personal handle and wordmark.
+- The GitHub profile and public handle is **https://github.com/silasnetwin**. Do not add `github.com/silas9k`; that profile does not resolve.
 - `site.email` is empty on purpose. The contact section renders a neutral “Coming soon” state until
   a real address is added.
 - Project `links` arrays are empty because no public project URLs exist yet.

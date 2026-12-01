@@ -1,4 +1,7 @@
 import { fileURLToPath, URL } from 'node:url'
+import { dirname, resolve } from 'node:path'
+
+const root = dirname(fileURLToPath(import.meta.url))
 
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -18,5 +21,11 @@ export default defineConfig({
   build: {
     target: 'es2022',
     cssCodeSplit: false,
+    rollupOptions: {
+      input: {
+        main: resolve(root, 'index.html'),
+        sonabar: resolve(root, 'sonabar/index.html'),
+      },
+    },
   },
 })

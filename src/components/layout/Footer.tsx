@@ -1,38 +1,27 @@
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
-
+import { Logo } from '@/components/ui/Logo'
 import { site } from '@/data/site'
 
-import { GitHubIcon } from '../ui/GitHubIcon'
-import { Wordmark } from '../ui/Wordmark'
-
 export function Footer() {
-  const year = new Date().getFullYear()
-
   return (
-    <footer className="border-line border-t">
-      <div className="shell flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Wordmark />
-          <span aria-hidden="true" className="bg-line hidden h-3 w-px sm:block" />
-          <p className="text-ink-3 text-[13px]">Developer / Digital Creator</p>
-        </div>
+    <footer className="pb-10 sm:pb-14">
+      <div className="shell">
+        <div className="flex flex-col items-center justify-between gap-5 border-t border-line pt-8 sm:flex-row">
+          <div className="flex items-center gap-3 text-ink">
+            <Logo className="size-6" />
+            <span className="text-sm font-medium">{site.handle}</span>
+          </div>
 
-        <div className="label text-ink-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span>© {year} Silas</span>
-          <a
-            href={site.github.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="link-underline inline-flex items-center gap-1.5"
-          >
-            <GitHubIcon className="size-3" />
-            GitHub
-            <ArrowUpRight className="size-3" aria-hidden="true" />
-          </a>
-          <a href="#top" className="link-underline inline-flex items-center gap-1.5">
-            Back to top
-            <ArrowUp className="size-3" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-5 text-sm text-muted">
+            <a
+              href={site.github.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="transition-colors hover:text-ink"
+            >
+              GitHub
+            </a>
+            <span>© {new Date().getFullYear()}</span>
+          </div>
         </div>
       </div>
     </footer>

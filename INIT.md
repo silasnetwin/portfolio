@@ -5,7 +5,7 @@ living spec; update `README.md` for how the project works today.
 
 ## Brief
 
-Build a complete, premium personal portfolio for Silas (silas9k), deployable as a static site to
+Build a complete, premium personal portfolio for Silas (silasnetwin), deployable as a static site to
 GitHub Pages at `portfolio.silasnet.win`.
 
 Required sections:

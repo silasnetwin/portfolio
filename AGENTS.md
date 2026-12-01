@@ -4,7 +4,7 @@ Guidance for AI agents and humans working in this repository.
 
 ## What this project is
 
-A static personal portfolio for **Silas (silas9k)**, built with React 19, TypeScript, Vite 8 and
+A static personal portfolio for **Silas (silasnetwin)**, built with React 19, TypeScript, Vite 8 and
 Tailwind CSS 4. It targets `https://portfolio.silasnet.win` on GitHub Pages. There is no backend.
 
 ## Hard rules
@@ -15,8 +15,7 @@ Tailwind CSS 4. It targets `https://portfolio.silasnet.win` on GitHub Pages. The
 2. **Do not push, publish, change DNS or change repository settings** unless the user
    explicitly asks for it in the current turn. The deploy workflow runs automatically on pushes to
    `main`, with a manual fallback in Actions.
-3. **The verified GitHub account is `silasnetwin`** (`https://github.com/silasnetwin`). Do not add
-   `github.com/silas9k`; that profile does not resolve. `silas9k` is only a personal handle.
+3. **The verified GitHub account and public handle is `silasnetwin`** (`https://github.com/silasnetwin`). Do not add `github.com/silas9k`; that profile does not resolve.
 4. `site.email` is intentionally `''`. The contact section shows “Coming soon”. Do not invent an
    address.
 5. Project `links` are intentionally empty. Add a link only when a real, working URL exists.

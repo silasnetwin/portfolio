@@ -1,55 +1,21 @@
 @import 'tailwindcss';
 
-/* --------------------------------------------------------------------------
-   Design tokens
-   A warm paper canvas, near-black ink, and one acid accent. Pastel panels are
-   used only for project artwork and the hero index. Everything else is
-   typography, hairlines and space.
-   -------------------------------------------------------------------------- */
 @theme {
-  --font-sans:
-    'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
-  --color-paper: #f5f1e9;
-  --color-paper-deep: #ece5d9;
-  --color-surface: #fcf9f3;
-  --color-cream: #f7f3ea;
-
-  --color-ink: #16130e;
-  --color-ink-2: #514c43;
-  --color-ink-3: #6f695e;
-  --color-line: #dcd4c6;
-  --color-line-soft: #e7e0d4;
-
-  --color-lime: #d7f24f;
-  --color-lime-deep: #c8e63d;
-
-  --color-sand: #e9e0d0;
-  --color-sage: #dce5d6;
-  --color-sky: #dee8f5;
-  --color-clay: #f0d8cb;
-
-  --color-night: #14120e;
-  --color-night-2: #1e1b15;
-
-  --radius-card: 1.75rem;
-
-  --animate-marquee: marquee 42s linear infinite;
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #efeff2;
+  --color-ink: #171719;
+  --color-muted: #6a6a72;
+  --color-soft: #8c8c93;
+  --color-line: #e7e7ea;
+  --color-line-strong: #d8d8dc;
+  --color-dark: #161618;
+  --color-dark-2: #1f1f22;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Base
-   -------------------------------------------------------------------------- */
 @layer base {
   :root {
     color-scheme: light;
@@ -63,175 +29,122 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    html { scroll-behavior: auto; }
   }
 
   body {
-    background-color: var(--color-paper);
+    background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-weight: 400;
-    font-optical-sizing: auto;
   }
 
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-ink);
+    background: #171719;
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid #171719;
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   .on-dark :focus-visible,
   .on-dark:focus-visible {
-    outline-color: var(--color-cream);
+    outline-color: #fff;
   }
 
-  section[id],
-  div[id='top'] {
-    scroll-margin-top: 5.5rem;
-  }
-
-  a,
-  button {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  [id] {
-    scroll-margin-top: 5.5rem;
-  }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  img { max-width: 100%; height: auto; display: block; }
+  [id] { scroll-margin-top: 6rem; }
 }
 
-/* --------------------------------------------------------------------------
-   Layout + type primitives
-   -------------------------------------------------------------------------- */
 @layer components {
   .shell {
     width: 100%;
-    max-width: 78rem;
+    max-width: 74rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .shell-wide {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
 
   .display {
-    font-size: clamp(2.75rem, 6.6vw, 5.6rem);
+    font-size: clamp(3rem, 7.5vw, 6rem);
     line-height: 0.94;
+    letter-spacing: -0.055em;
+    font-weight: 550;
+    text-wrap: balance;
+  }
+
+  .h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 0.96;
     letter-spacing: -0.05em;
-    font-weight: 400;
+    font-weight: 550;
     text-wrap: balance;
   }
 
   .h2 {
-    font-size: clamp(2.15rem, 4.6vw, 3.7rem);
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
     line-height: 1;
     letter-spacing: -0.04em;
-    font-weight: 400;
+    font-weight: 550;
     text-wrap: balance;
   }
 
-  .h3 {
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    font-weight: 500;
+  .body-lg {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--color-muted);
   }
 
-  .lede {
-    font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
-    line-height: 1.55;
-    letter-spacing: -0.011em;
-  }
-
-  .body-copy {
+  .body {
     font-size: 1rem;
-    line-height: 1.72;
-    letter-spacing: -0.005em;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-muted);
   }
 
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.2;
-    letter-spacing: 0.14em;
+    font-weight: 550;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-weight: 500;
+    color: var(--color-soft);
   }
 
-  .num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
+  .media-frame {
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(23,23,25,0.08);
+    background: #efeff2;
   }
 
-  .rule {
-    border-top: 1px solid var(--color-line);
+  .media-frame img {
+    width: 100%;
+    height: auto;
   }
+}
 
-  .link-underline {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.24em;
-    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
-    transition:
-      text-decoration-color 180ms ease,
-      color 180ms ease;
-  }
-
-  .link-underline:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .highlight {
-    display: inline;
-    background-color: var(--color-lime);
-    color: var(--color-ink);
-    border-radius: 0.14em;
-    padding-inline: 0.08em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
-  .surface-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
-  }
-
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, rgb(22 19 14 / 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(22 19 14 / 0.055) 1px, transparent 1px);
-    background-size: 2.75rem 2.75rem;
-  }
-
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: var(--animate-marquee);
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none;
-      width: 100%;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .marquee-dup {
-      display: none;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
