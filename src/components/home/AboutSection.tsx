@@ -11,7 +11,7 @@ export function AboutSection() {
               alt="Silas"
               width={112}
               height={112}
-              className="mx-auto mb-8 size-32 rounded-full border border-line object-cover dark:hidden sm:size-40"
+              className="mx-auto mb-8 size-32 rounded-full border-2 border-line-strong object-cover dark:hidden sm:size-40"
               loading="lazy"
               decoding="async"
             />
@@ -20,7 +20,7 @@ export function AboutSection() {
               alt="Silas"
               width={112}
               height={112}
-              className="mx-auto mb-8 hidden size-32 rounded-full border border-line object-cover dark:block sm:size-40"
+              className="mx-auto mb-8 hidden size-32 rounded-full border-2 border-line-strong object-cover dark:block sm:size-40"
               loading="lazy"
               decoding="async"
             />
