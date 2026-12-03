@@ -6,6 +6,15 @@ export function AboutSection() {
       <div className="shell">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
+            <img
+              src="/images/silasnetwin.png"
+              alt="Silas"
+              width={112}
+              height={112}
+              className="mx-auto mb-8 size-24 rounded-full border border-line object-cover sm:size-28"
+              loading="lazy"
+              decoding="async"
+            />
             <p className="eyebrow mb-5">Über mich</p>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-[550] tracking-[-0.035em] text-ink">
               Hi, ich bin Silas.
