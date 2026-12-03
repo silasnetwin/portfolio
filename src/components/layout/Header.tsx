@@ -51,7 +51,7 @@ export function Header() {
           )}
         >
           <a href="/" aria-label="silasnetwin Startseite" className="inline-flex items-center gap-2 text-ink">
-            <Logo className="size-7" />
+            <Logo className="size-14" />
           </a>
 
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 md:flex">

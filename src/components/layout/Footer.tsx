@@ -7,7 +7,7 @@ export function Footer() {
       <div className="shell">
         <div className="flex flex-col items-center justify-between gap-5 border-t border-line pt-8 sm:flex-row">
           <div className="flex items-center gap-3 text-ink">
-            <Logo className="size-6" />
+            <Logo className="size-10" />
             <span className="text-sm font-medium">{site.handle}</span>
           </div>
 
