@@ -7,11 +7,20 @@ export function AboutSection() {
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <img
-              src="/images/silasnetwin.png"
+              src="/logo-light.png"
               alt="Silas"
               width={112}
               height={112}
-              className="mx-auto mb-8 size-24 rounded-full border border-line object-cover sm:size-28"
+              className="mx-auto mb-8 size-24 rounded-full border border-line object-cover dark:hidden sm:size-28"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="/logo-dark.png"
+              alt="Silas"
+              width={112}
+              height={112}
+              className="mx-auto mb-8 hidden size-24 rounded-full border border-line object-cover dark:block sm:size-28"
               loading="lazy"
               decoding="async"
             />
