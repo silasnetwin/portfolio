@@ -44,14 +44,14 @@ export function Header() {
       <div className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
         <header
           className={cn(
-            'mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border px-4 sm:px-5 transition-[background-color,border-color,box-shadow] duration-300',
+            'mx-auto flex h-20 max-w-5xl items-center justify-between rounded-full border px-4 sm:px-5 transition-[background-color,border-color,box-shadow] duration-300',
             scrolled || open
               ? 'border-line/80 bg-header-bg shadow-[0_1px_0_rgba(23,23,25,0.03)] backdrop-blur-xl dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]'
               : 'border-transparent bg-transparent',
           )}
         >
           <a href="/" aria-label="silasnetwin Startseite" className="inline-flex items-center gap-2 text-ink">
-            <Logo className="size-14" />
+            <Logo className="size-16 sm:size-[4.5rem]" />
           </a>
 
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 md:flex">
