@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 112" width="560" height="112" role="img" aria-labelledby="title desc">
+  <title id="title">SonaBar</title>
+  <desc id="desc">SonaBar wordmark lockup with the official seven-bar waveform mark.</desc>
+  <g fill="#171719">
+    <rect x="14" y="43" width="5" height="18" rx="2.5"/>
+    <rect x="24" y="31" width="5" height="42" rx="2.5"/>
+    <rect x="34" y="15" width="5" height="74" rx="2.5"/>
+    <rect x="44" y="25" width="5" height="54" rx="2.5"/>
+    <rect x="54" y="37" width="5" height="30" rx="2.5"/>
+    <rect x="64" y="25" width="5" height="54" rx="2.5"/>
+    <rect x="74" y="43" width="5" height="18" rx="2.5"/>
+  </g>
+  <text x="104" y="72" fill="#171719" font-family="Segoe UI Variable, Segoe UI, sans-serif" font-size="56" font-weight="600" letter-spacing="-2.5">SonaBar</text>
+</svg>

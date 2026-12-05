@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
 import { Logo } from '@/components/ui/Logo'
+import { BrandContextMenu } from '@/components/sonabar/BrandContextMenu'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
 
-export function Header() {
+export function Header({ productBrand = false }: { productBrand?: boolean }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -50,9 +51,13 @@ export function Header() {
               : 'border-transparent bg-transparent',
           )}
         >
-          <a href="/" aria-label="silasnetwin Startseite" className="inline-flex items-center gap-2 text-ink">
-            <Logo className="size-16 sm:size-[4.5rem]" />
-          </a>
+          {productBrand ? (
+            <BrandContextMenu />
+          ) : (
+            <a href="/" aria-label="silasnetwin Startseite" className="inline-flex items-center gap-2 text-ink">
+              <Logo className="size-16 sm:size-[4.5rem]" />
+            </a>
+          )}
 
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 md:flex">
             {site.nav.map((item) => (

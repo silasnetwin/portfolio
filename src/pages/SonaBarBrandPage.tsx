@@ -1,0 +1,214 @@
+import { useState } from 'react'
+import { ArrowDownToLine, ArrowLeft, ArrowUpRight, Check, Copy, ExternalLink } from 'lucide-react'
+
+import { copyToClipboard } from '@/lib/clipboard'
+import { BrandContextMenu } from '@/components/sonabar/BrandContextMenu'
+
+const mascot = '/images/sonabar/brand/mascot.png'
+const mascotIcon = '/images/sonabar/brand/mascot-icon.png'
+const mark = '/images/sonabar/brand/sonabar-logo.svg'
+const wordmark = '/images/sonabar/brand/sonabar-wordmark.svg'
+
+const colors = [
+  { name: 'Primary brand · dark accent', hex: '#73B9B0', note: 'Dark theme accent and action color' },
+  { name: 'Secondary brand · light accent', hex: '#287B76', note: 'Light theme accent and action color' },
+  { name: 'Accent · logo glyph', hex: '#F7F5F1', note: 'Official waveform mark foreground' },
+  { name: 'Background', hex: '#141416', note: 'Dark theme app background' },
+  { name: 'Surface', hex: '#1C1C1F', note: 'Dark theme window surface' },
+  { name: 'Text', hex: '#202020', note: 'Light theme primary text' },
+  { name: 'Muted text', hex: '#666666', note: 'Light theme secondary text' },
+]
+
+const assets = [
+  { title: 'Primary Logo', type: 'Official SVG', dimensions: '1024 × 1024', src: mark, preview: 'logo' as const, description: 'Official waveform mark on its dark plum surface.' },
+  { title: 'Wordmark lockup', type: 'SVG · derived lockup', dimensions: '560 × 112', src: wordmark, preview: 'wordmark' as const, description: 'The official waveform mark paired with a SonaBar text lockup.' },
+  { title: 'App Icon', type: 'PNG · mascot artwork', dimensions: '512 × 512', src: mascotIcon, preview: 'icon' as const, description: 'Transparent app-icon artwork from the supplied mascot.' },
+  { title: 'Mascot', type: 'PNG · transparent', dimensions: '1254 × 1254', src: mascot, preview: 'mascot' as const, description: 'The supplied cyan audio-blob mascot artwork.' },
+]
+
+function BrandHeader() {
+  return (
+    <header className="border-b border-line">
+      <div className="shell-wide flex min-h-[4.75rem] flex-wrap items-center justify-between gap-4 py-3">
+        <BrandContextMenu />
+        <nav aria-label="Brand Kit Navigation" className="order-3 flex w-full items-center gap-x-5 gap-y-2 overflow-x-auto text-sm text-muted sm:order-none sm:w-auto sm:gap-6">
+          <a className="whitespace-nowrap transition-colors hover:text-ink" href="#logos">Logos</a>
+          <a className="whitespace-nowrap transition-colors hover:text-ink" href="#colors">Colors</a>
+          <a className="whitespace-nowrap transition-colors hover:text-ink" href="#typography">Typography</a>
+          <a className="whitespace-nowrap transition-colors hover:text-ink" href="#mascot">Mascot</a>
+        </nav>
+        <a href="/sonabar/" className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-muted">
+          <ArrowLeft size={15} aria-hidden="true" /> <span className="hidden sm:inline">Zur SonaBar-Seite</span><span className="sm:hidden">Zurück</span>
+        </a>
+      </div>
+    </header>
+  )
+}
+
+function CopyColor({ hex }: { hex: string }) {
+  const [copied, setCopied] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const handleCopy = async () => {
+    try {
+      await copyToClipboard(hex)
+      setCopied(true)
+      setFailed(false)
+      window.setTimeout(() => setCopied(false), 1500)
+    } catch {
+      setCopied(false)
+      setFailed(true)
+      window.setTimeout(() => setFailed(false), 2000)
+    }
+  }
+  return (
+    <button type="button" onClick={handleCopy} aria-label={`${hex} kopieren`} aria-live="polite" className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-left font-mono text-xs text-muted transition-colors hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      {copied ? 'Copied' : failed ? 'Clipboard unavailable' : hex}
+    </button>
+  )
+}
+
+function AssetPreview({ kind }: { kind: (typeof assets)[number]['preview'] }) {
+  if (kind === 'wordmark') return <img src={wordmark} alt="SonaBar Wordmark Lockup" className="h-16 max-w-full object-contain dark:invert" />
+  if (kind === 'mascot' || kind === 'icon') return (
+    <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+      <span className="label">Artwork preview</span>
+      <span className="font-mono text-xs text-muted">{kind === 'icon' ? '512 × 512 PNG' : '1254 × 1254 PNG'}</span>
+      <span className="text-xs text-soft">Nur in der Navigation angezeigt</span>
+    </div>
+  )
+  return <img src={mark} alt="SonaBar Primary Logo" width="160" height="160" className="size-32 rounded-[1.5rem] object-cover" />
+}
+
+export function SonaBarBrandPage() {
+  const [copyStatus, setCopyStatus] = useState('')
+  const copySvg = async () => {
+    try {
+      const response = await fetch(wordmark)
+      if (!response.ok) throw new Error('Wordmark could not be loaded')
+      await copyToClipboard(await response.text())
+      setCopyStatus('Wordmark-SVG kopiert')
+      window.setTimeout(() => setCopyStatus(''), 1800)
+    } catch {
+      setCopyStatus('Zwischenablage nicht verfügbar')
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-bg text-ink">
+      <BrandHeader />
+      <main id="main-content">
+        <section className="shell-wide py-16 sm:py-24 lg:py-28">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-5">Brand resources · 2026</p>
+            <h1 className="h1 max-w-[11ch]">SonaBar<br />Brand Kit</h1>
+            <p className="body-lg mt-6 max-w-xl">The visual identity behind SonaBar.</p>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-muted">Logos, Farben und das Maskottchen – bereit für die konsistente Verwendung rund um SonaBar.</p>
+            <a href="#logos" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-on-ink transition-opacity hover:opacity-85">
+              Brand Assets ansehen <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
+        <section id="logos" className="border-t border-line py-16 sm:py-24">
+          <div className="shell-wide">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+              <div><p className="eyebrow mb-3">01 / Brand assets</p><h2 className="h2">Logos & artwork</h2></div>
+              <p className="max-w-md text-sm leading-6 text-muted">Nur vorhandene Assets oder klar als Lockup gekennzeichnete Ableitungen. Keine erfundenen Varianten.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {assets.map((asset) => (
+                <article key={asset.title} className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface">
+                  <div className="flex h-56 items-center justify-center overflow-hidden bg-surface-alt p-5">
+                    <AssetPreview kind={asset.preview} />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-lg font-medium tracking-[-0.03em]">{asset.title}</h3>
+                    <p className="mt-1 text-xs text-muted">{asset.type} · {asset.dimensions}</p>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-muted">{asset.description}</p>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <a href={asset.src} download className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-on-ink transition-opacity hover:opacity-85">
+                        <ArrowDownToLine size={15} aria-hidden="true" /> Download
+                      </a>
+                      {asset.preview === 'wordmark' && <button type="button" onClick={copySvg} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-ink transition-colors hover:bg-surface-alt"><Copy size={14} aria-hidden="true" /> Copy SVG</button>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-muted">{copyStatus}</p>
+          </div>
+        </section>
+
+        <section id="colors" className="border-t border-line py-16 sm:py-24">
+          <div className="shell-wide">
+            <div className="mb-10"><p className="eyebrow mb-3">02 / Color system</p><h2 className="h2">Farben aus dem Produkt.</h2><p className="body mt-4 max-w-2xl">Die Werte stammen aus SonaBars tatsächlicher WPF-Palette und dem vorhandenen Logo-SVG. Beide Theme-Akzente sind separat ausgewiesen.</p></div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {colors.map((color) => (
+                <article key={color.name} className="overflow-hidden rounded-2xl border border-line bg-surface">
+                  <div className="h-28 border-b border-line" style={{ backgroundColor: color.hex }} aria-label={`${color.name}: ${color.hex}`} />
+                  <div className="p-4"><h3 className="text-sm font-medium">{color.name}</h3><p className="mt-1 text-xs text-muted">{color.note}</p><CopyColor hex={color.hex} /></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="typography" className="border-t border-line py-16 sm:py-24">
+          <div className="shell-wide">
+            <div className="mb-10"><p className="eyebrow mb-3">03 / Type system</p><h2 className="h2">Typography</h2><p className="body mt-4 max-w-2xl">Die Desktop-App verwendet die native Windows-Schriftfamilie. Die Portfolio-Webseite nutzt davon unabhängig Outfit.</p></div>
+            <div className="divide-y divide-line border-y border-line">
+              {[
+                { label: 'Display', font: 'Segoe UI Variable Text', sample: 'Deine Stimme. Lokal als Text.', size: 'text-3xl sm:text-5xl font-semibold tracking-[-0.05em]' },
+                { label: 'Headings', font: 'Segoe UI Variable Text', sample: 'Ruhig. Klar. Direkt.', size: 'text-2xl font-semibold tracking-[-0.04em]' },
+                { label: 'Body', font: 'Segoe UI Variable Text', sample: 'Sprechen, einfügen und weiterarbeiten – lokal auf deinem Gerät.', size: 'text-base leading-relaxed' },
+                { label: 'UI', font: 'Segoe UI Variable Text · 13 px base', sample: 'Einstellungen  ·  Diktat starten', size: 'text-sm' },
+              ].map((type) => <div key={type.label} className="grid gap-3 py-6 md:grid-cols-[10rem_1fr] md:items-center"><div><p className="label">{type.label}</p><p className="mt-1 text-xs text-muted">{type.font}</p></div><p className={type.size} style={{ fontFamily: 'Segoe UI Variable Text, Segoe UI, sans-serif' }}>{type.sample}</p></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="mascot" className="border-t border-line py-16 sm:py-24">
+          <div className="shell-wide">
+            <div className="mb-10"><p className="eyebrow mb-3">04 / Mascot</p><h2 className="h2">Eine Stimme mit Gesicht.</h2><p className="body mt-4 max-w-2xl">Das gelieferte Maskottchen ist ein transparentes PNG. Das App-Icon ist ein größenoptimierter Export derselben Grafik; zusätzliche Expressions und Animationen liegen noch nicht vor.</p></div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+                <p className="label">Source artwork</p><h3 className="mt-2 text-lg font-medium">Transparent PNG · 1254 × 1254</h3><p className="mt-3 text-sm leading-6 text-muted">Die freigegebene Grafik bleibt als Asset verfügbar. Auf der Website wird sie ausschließlich klein in der SonaBar-Navigation gezeigt.</p>
+                <a href={mascot} download="sonabar-mascot.png" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"><ArrowDownToLine size={15} aria-hidden="true" /> Transparentes PNG laden</a>
+              </article>
+              <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+                <p className="label">App-icon artwork</p><h3 className="mt-2 text-lg font-medium">Transparent PNG · 512 × 512</h3><p className="mt-3 text-sm leading-6 text-muted">Größenoptimierter Export derselben gelieferten Figur, ohne zusätzliche Zeichnung oder Hintergrundfläche.</p>
+                <a href={mascotIcon} download="sonabar-mascot-icon.png" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"><ArrowDownToLine size={15} aria-hidden="true" /> Icon-Artwork laden</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="usage" className="border-t border-line py-16 sm:py-24">
+          <div className="shell-wide">
+            <div className="mb-10"><p className="eyebrow mb-3">05 / Usage</p><h2 className="h2">Ein paar klare Regeln.</h2></div>
+            <div className="grid gap-10 md:grid-cols-2">
+              <div><h3 className="mb-4 text-lg font-medium">Do</h3><ul className="space-y-3 text-sm leading-6 text-muted"><li>✓ Originalproportionen und Transparenz beibehalten.</li><li>✓ Logo auf ruhigen, kontrastreichen Flächen platzieren.</li><li>✓ Rund um das Logo mindestens die Breite eines kleinen Waveform-Balkens freilassen.</li><li>✓ Als Web-Richtwert: Mark ≥ 24 px, Wordmark ≥ 140 px, Mascot ≥ 96 px.</li><li>✓ Mascot-PNG für größere Darstellungen nutzen; vor Icon-Einsatz kleine Größen prüfen.</li></ul><p className="mt-3 text-xs leading-5 text-muted">Die Mindestgrößen sind vorsichtige Web-Empfehlungen, keine Vorgaben aus dem Desktop-Repository.</p></div>
+              <div><h3 className="mb-4 text-lg font-medium">Don’t</h3><ul className="space-y-3 text-sm leading-6 text-muted"><li>× Waveform oder Figur nicht strecken, umfärben oder beschneiden.</li><li>× Keine Effekte, Konturen oder zusätzlichen Gesichtsdetails ergänzen.</li><li>× Keine nicht vorhandenen Expressions oder Icon-Varianten darstellen.</li></ul></div>
+            </div>
+            <p className="mt-8 border-t border-line pt-5 text-sm leading-6 text-muted">Hintergrundnutzung: die Logo-SVG enthält ihren eigenen dunklen Hintergrund; die separate Mark-Datei aus dem Desktop-Repository ist transparent. Für das Maskottchen eignet sich ein ruhiger heller oder dunkler Flächenton.</p>
+          </div>
+        </section>
+
+        <section id="downloads" className="border-t border-line py-16 sm:py-24">
+          <div className="shell-wide rounded-[2rem] bg-dark px-7 py-9 text-white sm:px-10 sm:py-12 lg:flex lg:items-end lg:justify-between lg:gap-10">
+            <div><p className="mb-3 text-sm text-white/55">06 / Downloads</p><h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Available brand assets</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/65">Originale plus klar markiertes Wordmark-Lockup und Mascot-Icon-Export. Zusätzliche Expressions liegen noch nicht vor.</p></div>
+            <div className="mt-7 flex flex-wrap gap-3 lg:mt-0">
+              {assets.map((asset) => <a key={asset.title} href={asset.src} download className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"><ArrowDownToLine size={15} aria-hidden="true" />{asset.title}</a>)}
+              <a href={mascotIcon} download="sonabar-mascot-icon.png" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"><ArrowDownToLine size={15} aria-hidden="true" />Mascot icon artwork</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="shell-wide flex flex-wrap items-center justify-between gap-4 border-t border-line py-7 text-sm text-muted">
+        <a href="/sonabar/" className="inline-flex items-center gap-2 transition-colors hover:text-ink"><ArrowLeft size={15} aria-hidden="true" /> SonaBar Projektseite</a>
+        <a href="https://github.com/silasnetwin/SonaBar" target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 transition-colors hover:text-ink">Source assets <ExternalLink size={14} aria-hidden="true" /></a>
+      </footer>
+    </div>
+  )
+}

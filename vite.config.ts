@@ -25,6 +25,7 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         sonabar: resolve(root, 'sonabar/index.html'),
+        sonabarBrand: resolve(root, 'sonabar/brand/index.html'),
       },
     },
   },

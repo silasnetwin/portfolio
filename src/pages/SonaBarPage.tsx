@@ -12,7 +12,7 @@ export function SonaBarPage() {
 
   return (
     <>
-      <Header />
+      <Header productBrand />
       <main id="main-content">
         <section className="pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-44 lg:pb-24">
           <div className="shell-wide">
@@ -25,21 +25,27 @@ export function SonaBarPage() {
               </a>
 
               <div className="max-w-4xl">
-                <p className="eyebrow mb-5">{page.eyebrow}</p>
-                <h1 className="h1 max-w-[12ch]">{page.headline}</h1>
-                <p className="body-lg mt-7 max-w-2xl">{page.intro}</p>
-                <div className="mt-10 flex flex-wrap gap-4">
-                  {page.primaryCta && (
+                  <p className="eyebrow mb-5">{page.eyebrow}</p>
+                  <h1 className="h1 max-w-[12ch]">{page.headline}</h1>
+                  <p className="body-lg mt-7 max-w-2xl">{page.intro}</p>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    {page.primaryCta && (
+                      <a
+                        href={page.primaryCta.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-on-ink transition-colors hover:opacity-90"
+                      >
+                        {page.primaryCta.label} <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
                     <a
-                      href={page.primaryCta.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-on-ink transition-colors hover:opacity-90"
+                      href="/sonabar/brand/"
+                      className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-surface"
                     >
-                      {page.primaryCta.label} <ArrowUpRight size={16} aria-hidden="true" />
+                      Brand Kit <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
-                  )}
-                </div>
+                  </div>
               </div>
             </Reveal>
 

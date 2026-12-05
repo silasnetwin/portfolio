@@ -12,14 +12,8 @@ export function FeaturedSonaBar() {
               <div className="flex flex-col justify-between p-8 sm:p-10 lg:p-12 xl:p-14">
                 <div>
                   <div className="flex items-center gap-3">
-                    <img
-                      src="/images/sonabar/logo.png"
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="size-11 rounded-xl"
-                      aria-hidden="true"
-                    />
+                    {/* The mascot is intentionally shown only in the SonaBar navigation. */}
+                    {/* Temporarily disabled while testing the mascot: <img src="/images/sonabar/logo.png" alt="" width={44} height={44} className="size-11 rounded-xl" aria-hidden="true" /> */}
                     <span className="text-sm font-medium text-white/65">Windows App</span>
                   </div>
 

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F5F7" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#141416' : '#F5F5F7');
+        } catch {}
+      })();
+    </script>
+    <title>SonaBar Brand Kit — The visual identity behind SonaBar</title>
+    <meta name="description" content="The visual identity behind SonaBar: logos, colors, typography, mascot artwork and usage notes." />
+    <link rel="canonical" href="https://portfolio.silasnet.win/sonabar/brand/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SonaBar" />
+    <meta property="og:title" content="SonaBar Brand Kit" />
+    <meta property="og:description" content="The visual identity behind SonaBar." />
+    <meta property="og:url" content="https://portfolio.silasnet.win/sonabar/brand/" />
+    <!-- Temporarily disabled: the previous light/dark icons used the silasnetwin logo. -->
+    <!-- <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" /> -->
+    <!-- <link rel="icon" href="/favicon-32-dark.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" /> -->
+    <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> -->
+    <link rel="icon" href="/icons/mascot-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/mascot-180.png" />
+    <script type="module" src="/src/entries/sonabar-brand.tsx"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><main><h1>SonaBar Brand Kit</h1><p>The visual identity behind SonaBar.</p></main></noscript>
+  </body>
+</html>
