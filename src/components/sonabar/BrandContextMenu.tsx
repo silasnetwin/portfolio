@@ -4,6 +4,7 @@ import { Check, Copy, Download, ExternalLink, PanelsTopLeft } from 'lucide-react
 import { copyToClipboard } from '@/lib/clipboard'
 
 const wordmarkUrl = '/images/sonabar/brand/sonabar-wordmark.svg'
+const productPageUrl = 'https://portfolio.silasnet.win/sonabar/'
 
 type MenuPoint = { x: number; y: number }
 
@@ -129,7 +130,7 @@ export function BrandContextMenu() {
           className="fixed z-[80] w-[min(16rem,calc(100vw-1rem))] origin-top-left rounded-2xl border border-white/10 bg-[#19191c] p-1.5 text-white shadow-[0_18px_56px_rgba(0,0,0,0.38)] animate-in fade-in duration-150"
           style={{ left, top }}
         >
-          <button role="menuitem" type="button" className="brand-menu-item" onClick={() => { window.open('/sonabar/brand/', '_blank', 'noopener,noreferrer'); close(true) }}>
+          <button role="menuitem" type="button" className="brand-menu-item" onClick={() => { window.open(productPageUrl, '_blank', 'noopener,noreferrer'); close(true) }}>
             <ExternalLink size={15} aria-hidden="true" /> <span>Open New Tab</span>
           </button>
           <button role="menuitem" type="button" className="brand-menu-item" onClick={copyWordmark}>
