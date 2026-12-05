@@ -80,7 +80,15 @@ function CopyColor({ hex }: { hex: string }) {
 
 function AssetPreview({ kind }: { kind: BrandAsset['preview'] }) {
   if (kind === 'wordmark') return <img src={wordmark} alt="SonaBar Wordmark Lockup" className="h-16 max-w-full object-contain dark:invert" />
-  if (kind === 'mascot') return <img src={mascot} alt="SonaBar-Maskottchen, transparentes cyanblaues Audio-Blob-Artwork" width="1254" height="1254" className="h-full max-h-52 w-full object-contain" />
+  if (kind === 'mascot') {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+        <span className="label">Mascot asset</span>
+        <span className="font-mono text-xs text-muted">1254 × 1254 PNG</span>
+        <span className="text-xs text-soft">Transparent</span>
+      </div>
+    )
+  }
   if (kind === 'icon') return <img src={mascotIcon} alt="SonaBar Mascot App Icon artwork" width="512" height="512" className="size-32 object-contain" />
   return <img src={mark} alt="SonaBar Primary Logo" width="160" height="160" className="size-32 rounded-[1.5rem] object-cover" />
 }
@@ -103,55 +111,15 @@ export function SonaBarBrandPage() {
     <div className="min-h-screen bg-bg text-ink">
       <BrandHeader />
       <main id="main-content">
-        <section className="shell-wide grid items-center gap-10 py-12 sm:py-16 lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[0.86fr_1.14fr] lg:gap-16 lg:py-12">
+        <section className="shell-wide py-16 sm:py-24 lg:py-28">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-6 inline-flex items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[0.72rem] text-muted">
-                <span className="size-1.5 rounded-full bg-[#287B76]" />
-                Brand resources · 2026
-              </span>
-            </p>
-            <h1 className="h1 max-w-[10ch]">SonaBar<br />Brand Kit</h1>
+            <p className="eyebrow mb-5">Brand resources · 2026</p>
+            <h1 className="h1 max-w-[11ch]">SonaBar<br />Brand Kit</h1>
             <p className="body-lg mt-6 max-w-xl">The visual identity behind SonaBar.</p>
-            <p className="mt-5 max-w-lg text-sm leading-7 text-muted">Eine Stimme mit Gesicht. Entdecke das Maskottchen und die visuellen Grundlagen der SonaBar-Marke.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#logos" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-on-ink transition-opacity hover:opacity-85">
-                Mascot artwork ansehen <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a href={mascot} download="sonabar-mascot.png" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-surface-alt">
-                <ArrowDownToLine size={15} aria-hidden="true" /> PNG laden
-              </a>
-            </div>
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-5">
-              <div><p className="label mb-1">Mascot</p><p className="text-sm text-muted">Transparent PNG</p></div>
-              <div><p className="label mb-1">Format</p><p className="text-sm text-muted">1254 × 1254</p></div>
-              <div><p className="label mb-1">Status</p><p className="text-sm text-muted">Official artwork</p></div>
-            </div>
-          </div>
-
-          <div className="relative flex min-h-[22rem] flex-col overflow-hidden rounded-[2rem] bg-[#101012] p-5 text-white sm:min-h-[30rem] sm:p-8 lg:min-h-[34rem]">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(115,185,176,0.22),transparent_34%),radial-gradient(circle_at_70%_75%,rgba(74,35,56,0.28),transparent_30%)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-5 rounded-[1.5rem] border border-white/10 sm:inset-7" aria-hidden="true" />
-            <div className="pointer-events-none absolute left-1/2 top-[48%] aspect-square w-[min(74%,20rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" aria-hidden="true" />
-            <div className="pointer-events-none absolute left-1/2 top-[48%] aspect-square w-[min(56%,15rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" aria-hidden="true" />
-            <div className="pointer-events-none absolute left-1/2 top-[48%] aspect-square w-[min(38%,10.5rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" aria-hidden="true" />
-            <div className="relative z-10 flex items-center justify-between gap-4 text-[0.68rem] uppercase tracking-[0.16em] text-white/55">
-              <span>SonaBar character</span>
-              <span className="rounded-full border border-white/15 px-2.5 py-1">SB / 001</span>
-            </div>
-            <div className="relative flex flex-1 items-center justify-center py-6">
-              <img src={mascot} alt="SonaBar-Maskottchen, cyanblaues Audio-Blob-Artwork" width="1254" height="1254" className="relative z-10 max-h-[20rem] w-[min(76%,20rem)] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:max-h-[24rem]" />
-            </div>
-            <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-4">
-              <div>
-                <p className="text-sm font-medium">The SonaBar mascot</p>
-                <p className="mt-1 text-xs text-white/55">A friendly audio blob for local speech-to-text.</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-white/8 px-3 py-1.5 font-mono text-[0.65rem] text-white/70">PNG</span>
-                <span className="rounded-full bg-white/8 px-3 py-1.5 font-mono text-[0.65rem] text-white/70">Transparent</span>
-              </div>
-            </div>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-muted">Logos, Farben und das Maskottchen – bereit für die konsistente Verwendung rund um SonaBar.</p>
+            <a href="#logos" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-on-ink transition-opacity hover:opacity-85">
+              Brand assets ansehen <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
         </section>
 
@@ -218,12 +186,9 @@ export function SonaBarBrandPage() {
             <div className="mb-10"><p className="eyebrow mb-3">04 / Mascot</p><h2 className="h2">Eine Stimme mit Gesicht.</h2><p className="body mt-4 max-w-2xl">Das gelieferte Maskottchen ist ein transparentes PNG. Weitere Asset-Karten sind vorläufig auskommentiert; zusätzliche Expressions und Animationen liegen noch nicht vor.</p></div>
             <div className="grid max-w-3xl gap-4 md:grid-cols-2">
               <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
-                <div className="mb-6 flex h-56 items-center justify-center rounded-2xl bg-[radial-gradient(circle_at_50%_35%,rgba(115,185,176,0.18),transparent_45%),linear-gradient(180deg,var(--color-surface-alt),var(--color-surface))] p-5">
-                  <img src={mascot} alt="SonaBar-Maskottchen auf transparentem Hintergrund" width="1254" height="1254" className="h-full w-full object-contain" />
-                </div>
                 <p className="label">Source artwork</p>
                 <h3 className="mt-2 text-lg font-medium">Transparent PNG · 1254 × 1254</h3>
-                <p className="mt-3 text-sm leading-6 text-muted">Die freigegebene Originalgrafik mit transparentem Hintergrund. Ideal für Präsentationen, Social-Assets und die Produktdarstellung.</p>
+                <p className="mt-3 text-sm leading-6 text-muted">Die freigegebene Originalgrafik mit transparentem Hintergrund. Für die Website wird das Maskottchen nur klein in der Navigation verwendet.</p>
                 <a href={mascot} download="sonabar-mascot.png" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"><ArrowDownToLine size={15} aria-hidden="true" /> Transparentes PNG laden</a>
               </article>
               <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
