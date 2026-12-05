@@ -80,15 +80,7 @@ function CopyColor({ hex }: { hex: string }) {
 
 function AssetPreview({ kind }: { kind: BrandAsset['preview'] }) {
   if (kind === 'wordmark') return <img src={wordmark} alt="SonaBar Wordmark Lockup" className="h-16 max-w-full object-contain dark:invert" />
-  if (kind === 'mascot') {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-        <span className="label">Mascot asset</span>
-        <span className="font-mono text-xs text-muted">1254 × 1254 PNG</span>
-        <span className="text-xs text-soft">Transparent</span>
-      </div>
-    )
-  }
+  if (kind === 'mascot') return <img src={mascot} alt="SonaBar-Maskottchen, transparentes cyanblaues Audio-Blob-Artwork" width="1254" height="1254" className="h-full max-h-52 w-full object-contain" />
   if (kind === 'icon') return <img src={mascotIcon} alt="SonaBar Mascot App Icon artwork" width="512" height="512" className="size-32 object-contain" />
   return <img src={mark} alt="SonaBar Primary Logo" width="160" height="160" className="size-32 rounded-[1.5rem] object-cover" />
 }
@@ -186,9 +178,12 @@ export function SonaBarBrandPage() {
             <div className="mb-10"><p className="eyebrow mb-3">04 / Mascot</p><h2 className="h2">Eine Stimme mit Gesicht.</h2><p className="body mt-4 max-w-2xl">Das gelieferte Maskottchen ist ein transparentes PNG. Weitere Asset-Karten sind vorläufig auskommentiert; zusätzliche Expressions und Animationen liegen noch nicht vor.</p></div>
             <div className="grid max-w-3xl gap-4 md:grid-cols-2">
               <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+                <div className="mb-6 flex h-56 items-center justify-center rounded-2xl bg-surface-alt p-5">
+                  <img src={mascot} alt="SonaBar-Maskottchen auf transparentem Hintergrund" width="1254" height="1254" className="h-full w-full object-contain" />
+                </div>
                 <p className="label">Source artwork</p>
                 <h3 className="mt-2 text-lg font-medium">Transparent PNG · 1254 × 1254</h3>
-                <p className="mt-3 text-sm leading-6 text-muted">Die freigegebene Originalgrafik mit transparentem Hintergrund. Für die Website wird das Maskottchen nur klein in der Navigation verwendet.</p>
+                <p className="mt-3 text-sm leading-6 text-muted">Die freigegebene Originalgrafik mit transparentem Hintergrund.</p>
                 <a href={mascot} download="sonabar-mascot.png" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"><ArrowDownToLine size={15} aria-hidden="true" /> Transparentes PNG laden</a>
               </article>
               <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
