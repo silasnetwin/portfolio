@@ -19,10 +19,20 @@ const colors = [
   { name: 'Muted text', hex: '#666666', note: 'Light theme secondary text' },
 ]
 
-const assets = [
-  { title: 'Primary Logo', type: 'Official SVG', dimensions: '1024 × 1024', src: mark, preview: 'logo' as const, description: 'Official waveform mark on its dark plum surface.' },
-  { title: 'Wordmark lockup', type: 'SVG · derived lockup', dimensions: '560 × 112', src: wordmark, preview: 'wordmark' as const, description: 'The official waveform mark paired with a SonaBar text lockup.' },
-  { title: 'App Icon', type: 'PNG · mascot artwork', dimensions: '512 × 512', src: mascotIcon, preview: 'icon' as const, description: 'Transparent app-icon artwork from the supplied mascot.' },
+type BrandAsset = {
+  title: string
+  type: string
+  dimensions: string
+  src: string
+  preview: 'logo' | 'wordmark' | 'icon' | 'mascot'
+  description: string
+}
+
+const assets: BrandAsset[] = [
+  // Temporarily hidden; keep these asset definitions available for a later brand-kit pass.
+  // { title: 'Primary Logo', type: 'Official SVG', dimensions: '1024 × 1024', src: mark, preview: 'logo' as const, description: 'Official waveform mark on its dark plum surface.' },
+  // { title: 'Wordmark lockup', type: 'SVG · derived lockup', dimensions: '560 × 112', src: wordmark, preview: 'wordmark' as const, description: 'The official waveform mark paired with a SonaBar text lockup.' },
+  // { title: 'App Icon', type: 'PNG · mascot artwork', dimensions: '512 × 512', src: mascotIcon, preview: 'icon' as const, description: 'Transparent app-icon artwork from the supplied mascot.' },
   { title: 'Mascot', type: 'PNG · transparent', dimensions: '1254 × 1254', src: mascot, preview: 'mascot' as const, description: 'The supplied cyan audio-blob mascot artwork.' },
 ]
 
@@ -68,15 +78,10 @@ function CopyColor({ hex }: { hex: string }) {
   )
 }
 
-function AssetPreview({ kind }: { kind: (typeof assets)[number]['preview'] }) {
+function AssetPreview({ kind }: { kind: BrandAsset['preview'] }) {
   if (kind === 'wordmark') return <img src={wordmark} alt="SonaBar Wordmark Lockup" className="h-16 max-w-full object-contain dark:invert" />
-  if (kind === 'mascot' || kind === 'icon') return (
-    <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-      <span className="label">Artwork preview</span>
-      <span className="font-mono text-xs text-muted">{kind === 'icon' ? '512 × 512 PNG' : '1254 × 1254 PNG'}</span>
-      <span className="text-xs text-soft">Nur in der Navigation angezeigt</span>
-    </div>
-  )
+  if (kind === 'mascot') return <img src={mascot} alt="SonaBar-Maskottchen, transparentes cyanblaues Audio-Blob-Artwork" width="1254" height="1254" className="h-full max-h-52 w-full object-contain" />
+  if (kind === 'icon') return <img src={mascotIcon} alt="SonaBar Mascot App Icon artwork" width="512" height="512" className="size-32 object-contain" />
   return <img src={mark} alt="SonaBar Primary Logo" width="160" height="160" className="size-32 rounded-[1.5rem] object-cover" />
 }
 
@@ -113,10 +118,10 @@ export function SonaBarBrandPage() {
         <section id="logos" className="border-t border-line py-16 sm:py-24">
           <div className="shell-wide">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-              <div><p className="eyebrow mb-3">01 / Brand assets</p><h2 className="h2">Logos & artwork</h2></div>
-              <p className="max-w-md text-sm leading-6 text-muted">Nur vorhandene Assets oder klar als Lockup gekennzeichnete Ableitungen. Keine erfundenen Varianten.</p>
+              <div><p className="eyebrow mb-3">01 / Brand asset</p><h2 className="h2">Mascot artwork</h2></div>
+              <p className="max-w-md text-sm leading-6 text-muted">Vorläufig zeigen wir hier nur das Maskottchen. Die bisherigen Logo- und App-Icon-Karten sind auskommentiert und bleiben für später erhalten.</p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid max-w-xl gap-4 sm:grid-cols-2 xl:grid-cols-2">
               {assets.map((asset) => (
                 <article key={asset.title} className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface">
                   <div className="flex h-56 items-center justify-center overflow-hidden bg-surface-alt p-5">
@@ -170,16 +175,22 @@ export function SonaBarBrandPage() {
 
         <section id="mascot" className="border-t border-line py-16 sm:py-24">
           <div className="shell-wide">
-            <div className="mb-10"><p className="eyebrow mb-3">04 / Mascot</p><h2 className="h2">Eine Stimme mit Gesicht.</h2><p className="body mt-4 max-w-2xl">Das gelieferte Maskottchen ist ein transparentes PNG. Das App-Icon ist ein größenoptimierter Export derselben Grafik; zusätzliche Expressions und Animationen liegen noch nicht vor.</p></div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="mb-10"><p className="eyebrow mb-3">04 / Mascot</p><h2 className="h2">Eine Stimme mit Gesicht.</h2><p className="body mt-4 max-w-2xl">Das gelieferte Maskottchen ist ein transparentes PNG. Weitere Asset-Karten sind vorläufig auskommentiert; zusätzliche Expressions und Animationen liegen noch nicht vor.</p></div>
+            <div className="grid max-w-3xl gap-4 md:grid-cols-2">
               <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+                <div className="mb-6 flex h-56 items-center justify-center rounded-2xl bg-surface-alt p-5">
+                  <img src={mascot} alt="SonaBar-Maskottchen auf transparentem Hintergrund" width="1254" height="1254" className="h-full w-full object-contain" />
+                </div>
                 <p className="label">Source artwork</p><h3 className="mt-2 text-lg font-medium">Transparent PNG · 1254 × 1254</h3><p className="mt-3 text-sm leading-6 text-muted">Die freigegebene Grafik bleibt als Asset verfügbar. Auf der Website wird sie ausschließlich klein in der SonaBar-Navigation gezeigt.</p>
                 <a href={mascot} download="sonabar-mascot.png" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"><ArrowDownToLine size={15} aria-hidden="true" /> Transparentes PNG laden</a>
               </article>
+              {/* Temporarily hidden; retain the derived mascot-icon card for later: */}
+              {/*
               <article className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
                 <p className="label">App-icon artwork</p><h3 className="mt-2 text-lg font-medium">Transparent PNG · 512 × 512</h3><p className="mt-3 text-sm leading-6 text-muted">Größenoptimierter Export derselben gelieferten Figur, ohne zusätzliche Zeichnung oder Hintergrundfläche.</p>
                 <a href={mascotIcon} download="sonabar-mascot-icon.png" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"><ArrowDownToLine size={15} aria-hidden="true" /> Icon-Artwork laden</a>
               </article>
+              */}
             </div>
           </div>
         </section>
@@ -197,10 +208,12 @@ export function SonaBarBrandPage() {
 
         <section id="downloads" className="border-t border-line py-16 sm:py-24">
           <div className="shell-wide rounded-[2rem] bg-dark px-7 py-9 text-white sm:px-10 sm:py-12 lg:flex lg:items-end lg:justify-between lg:gap-10">
-            <div><p className="mb-3 text-sm text-white/55">06 / Downloads</p><h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Available brand assets</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/65">Originale plus klar markiertes Wordmark-Lockup und Mascot-Icon-Export. Zusätzliche Expressions liegen noch nicht vor.</p></div>
+            <div><p className="mb-3 text-sm text-white/55">06 / Downloads</p><h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Mascot download</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/65">Vorläufig ist nur das transparente Maskottchen zum Download freigeschaltet. Die anderen Asset-Links bleiben auskommentiert.</p></div>
             <div className="mt-7 flex flex-wrap gap-3 lg:mt-0">
               {assets.map((asset) => <a key={asset.title} href={asset.src} download className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"><ArrowDownToLine size={15} aria-hidden="true" />{asset.title}</a>)}
-              <a href={mascotIcon} download="sonabar-mascot-icon.png" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"><ArrowDownToLine size={15} aria-hidden="true" />Mascot icon artwork</a>
+              {/* Temporarily hidden; retain the derived mascot-icon download for later: */}
+              {/* <a href={mascotIcon} download="sonabar-mascot-icon.png" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"><ArrowDownToLine size={15} aria-hidden="true" />Mascot icon artwork</a> */}
+              {/* Temporarily hidden and retained for later: logo, wordmark, and existing app-icon downloads. */}
             </div>
           </div>
         </section>
