@@ -21,6 +21,7 @@ export function FeaturedProjects() {
             const visual = project.cardVisual
             const square = visual?.width === visual?.height
             const screenshot = !!visual && !square && (visual.src.includes('/screenshots/') || (visual.width ?? 0) < 900)
+            const wideScreenshot = screenshot && (visual?.width ?? 0) > (visual?.height ?? 0)
             return (
               <Reveal key={project.slug} delay={index * 0.04}>
                 <article className="overflow-hidden rounded-[2rem] bg-dark text-white dark:border dark:border-line">
@@ -89,14 +90,18 @@ export function FeaturedProjects() {
                             />
                           )}
                           {visual && screenshot && (
-                            <div className="relative flex h-full w-full items-center justify-center p-8 sm:p-10">
-                              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,160,120,0.12),transparent_45%)]" aria-hidden="true" />
+                            <div className={`relative flex h-full w-full items-center ${wideScreenshot ? 'justify-end p-4 sm:p-6 lg:py-8 lg:pr-0 lg:pl-6' : 'justify-center p-8 sm:p-10'}`}>
+                              <div className={`absolute inset-0 ${wideScreenshot ? 'bg-[radial-gradient(circle_at_70%_40%,rgba(120,140,255,0.14),transparent_48%)]' : 'bg-[radial-gradient(circle_at_50%_35%,rgba(45,160,120,0.12),transparent_45%)]'}`} aria-hidden="true" />
                               <img
                                 src={visual.src}
                                 alt={visual.alt}
                                 width={visual.width}
                                 height={visual.height}
-                                className="relative w-[280px] max-w-full rounded-[1rem] shadow-[0_20px_60px_rgba(0,0,0,0.35)] ring-1 ring-white/10 sm:w-[320px]"
+                                className={
+                                  wideScreenshot
+                                    ? 'relative w-full max-w-none rounded-[1rem] shadow-[0_24px_80px_rgba(0,0,0,0.38)] ring-1 ring-white/10 lg:rounded-r-none lg:rounded-l-[1rem]'
+                                    : 'relative w-[280px] max-w-full rounded-[1rem] shadow-[0_20px_60px_rgba(0,0,0,0.35)] ring-1 ring-white/10 sm:w-[320px]'
+                                }
                                 loading={index === 0 ? 'eager' : 'lazy'}
                                 decoding="async"
                               />
