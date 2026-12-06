@@ -54,9 +54,9 @@ function LauncherPreview() {
       <div className="overflow-hidden rounded-[1.5rem] border border-line bg-[#141820] shadow-[0_28px_90px_rgba(0,0,0,0.24)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.42)]">
         <img
           src="/images/crisprun/screenshots/crisprun-preview.png"
-          alt="CrispRun launcher UI showing a calculator result and search results"
-          width={1400}
-          height={720}
+          alt="CrispRun launcher UI: calculator, unit converter, system command and web search"
+          width={1404}
+          height={536}
           className="w-full"
           loading="eager"
           decoding="async"
@@ -64,7 +64,7 @@ function LauncherPreview() {
         />
       </div>
       <p className="mt-4 text-center text-xs leading-relaxed text-soft">
-        Real CrispRun launcher UI (demo capture from the real Windows app).
+        Real CrispRun launcher UI captures: calculator, unit converter, system command and web search (demo mode, no personal data).
       </p>
     </div>
   )
@@ -89,10 +89,8 @@ export function CrispRunPage() {
             <div className="grid gap-12 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-end lg:gap-14 xl:gap-20">
               <Reveal>
                 <div className="max-w-xl">
-                  <div className="mb-6 flex items-center gap-4">
-                    <div className="flex size-14 items-center justify-center rounded-[1.1rem] bg-surface-alt ring-1 ring-line sm:size-16">
-                      <img src="/images/crisprun/logo.png" alt="CrispRun logo" width={256} height={256} className="size-9 object-contain sm:size-10" loading="eager" decoding="async" />
-                    </div>
+                  <div className="mb-6 flex items-center gap-5">
+                    <img src="/images/crisprun/logo.png" alt="CrispRun logo" width={256} height={256} className="size-20 object-contain sm:size-24" loading="eager" decoding="async" />
                     <p className="eyebrow">Windows Utility</p>
                   </div>
                   <h1 className="max-w-[9ch] text-[clamp(3.1rem,7vw,5.8rem)] leading-[0.9] font-[550] tracking-[-0.06em] text-ink">
@@ -186,9 +184,16 @@ export function CrispRunPage() {
                   <div className="space-y-3">
                     {[
                       ['145 * 19 + 42', '2797'],
+                      ['(120 / 4)^2', '900'],
+                      ['sqrt(144)', '12'],
                       ['10 km in miles', '6.213712 mi'],
+                      ['75 kg in lbs', '165.346697 lb'],
+                      ['32 c in f', '89.6 f'],
                       ['lock', 'Run system command'],
+                      ['ip', 'Show and copy local IP'],
                       ['g crisp launcher', 'Google search'],
+                      ['yt lofi', 'YouTube search'],
+                      ['gh dotnet/winforms', 'GitHub search'],
                     ].map(([input, result]) => (
                       <div key={input} className="flex items-center justify-between gap-4 rounded-2xl bg-surface-alt/70 px-4 py-4 ring-1 ring-line">
                         <span className="font-mono text-[0.82rem] text-ink">{input}</span>

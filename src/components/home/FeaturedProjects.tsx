@@ -21,7 +21,7 @@ export function FeaturedProjects() {
             const visual = project.cardVisual
             const square = visual?.width === visual?.height
             const screenshot = !!visual && !square && (visual.src.includes('/screenshots/') || (visual.width ?? 0) < 900)
-            const wideScreenshot = screenshot && (visual?.width ?? 0) > (visual?.height ?? 0)
+            const landscape = (visual?.width ?? 0) >= (visual?.height ?? 0)
             return (
               <Reveal key={project.slug} delay={index * 0.04}>
                 <article className="overflow-hidden rounded-[2rem] bg-dark text-white dark:border dark:border-line">
@@ -75,9 +75,9 @@ export function FeaturedProjects() {
                       </div>
                     </div>
 
-                    <div className="relative min-h-[320px] bg-dark-2 lg:min-h-[560px]">
-                      <div className="absolute inset-0 p-5 sm:p-7 lg:p-8 lg:pl-0">
-                        <div className={`h-full overflow-hidden rounded-[1.25rem] border border-white/8 shadow-[0_24px_80px_rgba(0,0,0,0.35)] ${square ? 'relative flex items-center justify-center bg-[linear-gradient(180deg,#1d1d20_0%,#141416_100%)]' : ''}`}>
+                    <div className="relative min-h-[320px] bg-dark lg:min-h-[560px]">
+                      <div className={`absolute inset-0 ${visual && screenshot ? '' : 'p-5 sm:p-7 lg:p-8 lg:pl-0'}`}>
+                        <div className={`h-full overflow-hidden ${visual && screenshot ? '' : 'rounded-[1.25rem] border border-white/8 shadow-[0_24px_80px_rgba(0,0,0,0.35)]'} ${square ? 'relative flex items-center justify-center' : ''}`}>
                           {visual && !square && !screenshot && (
                             <img
                               src={visual.src}
@@ -90,18 +90,13 @@ export function FeaturedProjects() {
                             />
                           )}
                           {visual && screenshot && (
-                            <div className={`relative flex h-full w-full items-center ${wideScreenshot ? 'justify-end p-4 sm:p-6 lg:py-8 lg:pr-0 lg:pl-6' : 'justify-center p-8 sm:p-10'}`}>
-                              {!wideScreenshot && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,160,120,0.12),transparent_45%)]" aria-hidden="true" />}
+                            <div className="flex h-full w-full items-center justify-center">
                               <img
                                 src={visual.src}
                                 alt={visual.alt}
                                 width={visual.width}
                                 height={visual.height}
-                                className={
-                                  wideScreenshot
-                                    ? 'relative w-full max-w-none rounded-[1rem] shadow-[0_24px_80px_rgba(0,0,0,0.38)] ring-1 ring-white/10 lg:rounded-r-none lg:rounded-l-[1rem]'
-                                    : 'relative w-[280px] max-w-full rounded-[1rem] shadow-[0_20px_60px_rgba(0,0,0,0.35)] ring-1 ring-white/10 sm:w-[320px]'
-                                }
+                                className={`rounded-[1.25rem] object-contain ${landscape ? 'h-auto max-h-full w-full' : 'h-auto max-h-[80%] w-auto max-w-full'}`}
                                 loading={index === 0 ? 'eager' : 'lazy'}
                                 decoding="async"
                               />
@@ -109,7 +104,6 @@ export function FeaturedProjects() {
                           )}
                           {project.cardVisual && square && (
                             <div className="relative flex h-full w-full flex-col justify-between p-7 sm:p-9">
-                              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.07),transparent_28%),radial-gradient(circle_at_80%_30%,rgba(255,255,255,0.04),transparent_24%)]" aria-hidden="true" />
                               <div className="relative flex items-start justify-between gap-4">
                                 <div className="flex items-center gap-4">
                                   <div className="flex size-16 items-center justify-center rounded-[1.25rem] bg-white/[0.06] ring-1 ring-white/10 sm:size-20">

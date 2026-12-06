@@ -491,9 +491,9 @@ export const projects: Project[] = [
     ],
     cardVisual: {
       src: '/images/crisprun/screenshots/crisprun-preview.png',
-      alt: 'CrispRun launcher UI showing calculator result',
-      width: 1400,
-      height: 720,
+      alt: 'CrispRun launcher UI: calculator, unit converter, system command and web search',
+      width: 702,
+      height: 834,
     },
     brand: {
       iconSrc: '/images/crisprun/logo.png',
