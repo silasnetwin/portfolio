@@ -52,19 +52,23 @@ export function CrispShotPage() {
               </a>
             </Reveal>
 
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-end lg:gap-14 xl:gap-20">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
               <Reveal>
-                <div className="max-w-xl">
+                <div className="max-w-3xl">
                   <p className="eyebrow mb-5">Windows Utility</p>
-                  <h1 className="max-w-[8ch] text-[clamp(3.1rem,7vw,5.8rem)] leading-[0.9] font-[550] tracking-[-0.06em] text-ink">
+                  <h1 className="max-w-[9ch] text-[clamp(3.2rem,7.5vw,6.2rem)] leading-[0.9] font-[550] tracking-[-0.06em] text-ink">
                     Screenshots.
                     <span className="mt-1 block text-muted">Refined.</span>
                   </h1>
-                  <p className="mt-7 max-w-lg text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
+                  <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
                     CrispShot ist ein natives Screenshot-Tool für Windows. Erfassen, markieren, Text lokal erkennen — ohne den Workflow zu unterbrechen.
                   </p>
+                </div>
+              </Reveal>
 
-                  <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Reveal delay={0.04}>
+                <div className="flex flex-col items-start gap-5 lg:items-end lg:pb-2">
+                  <div className="flex flex-wrap items-center gap-3">
                     <a href={downloadUrl} className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-on-ink transition-opacity hover:opacity-90">
                       <Download size={16} aria-hidden="true" /> Für Windows herunterladen
                     </a>
@@ -72,35 +76,34 @@ export function CrispShotPage() {
                       GitHub <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
                   </div>
-
-                  <dl className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+                  <dl className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted lg:justify-end">
                     <div className="flex gap-2"><dt className="text-soft">Plattform</dt><dd>Windows 10/11</dd></div>
                     <div className="flex gap-2"><dt className="text-soft">Version</dt><dd>v1.0.0</dd></div>
                     <div className="flex gap-2"><dt className="text-soft">Lizenz</dt><dd>MIT</dd></div>
                   </dl>
                 </div>
               </Reveal>
-
-              <Reveal delay={0.06}>
-                <div>
-                  <div className="overflow-hidden rounded-[1.25rem] border border-line bg-surface-alt/40 p-2 shadow-[0_24px_70px_rgba(23,23,25,0.08)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:p-3">
-                    <img
-                      src="/images/crispshot/screenshots/crispshot-editor.png"
-                      alt="CrispShot Overlay-Editor mit Auswahlbereich und Werkzeugleiste"
-                      width={1400}
-                      height={820}
-                      className="w-full rounded-[0.85rem] border border-line/70"
-                      loading="eager"
-                      decoding="async"
-                      fetchPriority="high"
-                    />
-                  </div>
-                  <p className="mt-4 text-xs leading-relaxed text-soft">
-                    Echte CrispShot-UI (Overlay/Editor, Demo-Modus auf kontrolliertem Beispielbild).
-                  </p>
-                </div>
-              </Reveal>
             </div>
+
+            <Reveal delay={0.08}>
+              <div className="mt-12 sm:mt-14">
+                <div className="overflow-hidden rounded-[1.5rem] border border-line bg-surface-alt/35 p-2 shadow-[0_28px_90px_rgba(23,23,25,0.10)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.32)] sm:p-3 lg:p-4">
+                  <img
+                    src="/images/crispshot/screenshots/crispshot-editor.png"
+                    alt="CrispShot Overlay-Editor mit Auswahlbereich und Werkzeugleiste"
+                    width={1400}
+                    height={820}
+                    className="w-full rounded-[0.9rem] border border-line/70"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </div>
+                <p className="mt-4 text-xs leading-relaxed text-soft">
+                  Echte CrispShot-UI (Overlay/Editor, Demo-Modus auf kontrolliertem Beispielbild).
+                </p>
+              </div>
+            </Reveal>
           </div>
         </section>
 
