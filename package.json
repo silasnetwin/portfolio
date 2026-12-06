@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Personal portfolio for Silas — developer and digital creator.",
-  "homepage": "https://portfolio.silasnet.win",
+  "homepage": "https://silasnet.win",
   "engines": {
     "node": ">=20.19.0"
   },

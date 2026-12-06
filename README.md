@@ -1,8 +1,8 @@
 # silasnetwin Portfolio
 
-Persönliches Portfolio von **Silas (silasnetwin)** — eine minimalistische, statische Website mit Fokus auf [SonaBar](https://portfolio.silasnet.win/sonabar/).
+Persönliches Portfolio von **Silas (silasnetwin)** — eine minimalistische, statische Website mit Fokus auf [SonaBar](https://silasnet.win/sonabar/).
 
-**Live:** [portfolio.silasnet.win](https://portfolio.silasnet.win/)
+**Live:** [silasnet.win](https://silasnet.win/)
 
 ## Überblick
 
@@ -96,7 +96,7 @@ Das Repository ist für GitHub Pages als statische Seite ausgelegt.
 
 - Der Production-Build landet in `dist/`.
 - Die Website wird über GitHub Actions deployt (Workflow im Repository).
-- `public/CNAME` enthält die Custom Domain `portfolio.silasnet.win`.
+- `public/CNAME` enthält die Custom Domain `silasnet.win`.
 - Für GitHub-Pages-Projektpfade kann `VITE_BASE_PATH` gesetzt werden:
 
 ```bash

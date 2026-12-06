@@ -3,7 +3,7 @@ export type NavItem = { label: string; href: string; external?: boolean }
 export const site = {
   name: 'Silas',
   handle: 'silasnetwin',
-  url: 'https://portfolio.silasnet.win',
+  url: 'https://silasnet.win',
   title: 'silasnetwin — Software, Apps und digitale Produkte',
   description:
     'Silas (silasnetwin) entwickelt Software, Apps und digitale Produkte. Aktuell im Fokus: SonaBar.',

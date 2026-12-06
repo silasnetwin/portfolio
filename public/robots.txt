@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.silasnet.win/sitemap.xml
+Sitemap: https://silasnet.win/sitemap.xml

@@ -7,7 +7,7 @@ approved. Nothing here has been applied to the live domain, DNS zone or GitHub r
 
 | Item              | Value                                      |
 | ----------------- | ------------------------------------------ |
-| Live URL          | `https://portfolio.silasnet.win`           |
+| Live URL          | `https://silasnet.win`           |
 | GitHub repository | `https://github.com/silasnetwin/portfolio` |
 | GitHub account    | `silasnetwin`                              |
 | Hosting           | GitHub Pages (Actions build)               |
@@ -22,7 +22,7 @@ site itself has not been pushed or published.
 1. Open **GitHub → `silasnetwin/portfolio` → Settings → Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**. Do not choose “Deploy from a
    branch”; the workflow supplies the artifact.
-3. Confirm the custom domain field shows `portfolio.silasnet.win` (it comes from `public/CNAME`).
+3. Confirm the custom domain field shows `silasnet.win` (it comes from `public/CNAME`).
    If asked to verify, add the TXT record GitHub shows and click **Verify**.
 4. Leave **Enforce HTTPS** off until the certificate has been issued. Enable it afterwards.
 
@@ -56,7 +56,7 @@ Rules:
 - Do not point the apex `silasnet.win` at this project.
 - Remove any conflicting `portfolio` A/AAAA/CNAME records first.
 
-After GitHub shows **Certificate issued** and `https://portfolio.silasnet.win` loads over HTTPS:
+After GitHub shows **Certificate issued** and `https://silasnet.win` loads over HTTPS:
 
 1. Set Cloudflare **SSL/TLS → Overview** to **Full (strict)**.
 2. Optionally switch the `portfolio` record to **Proxied** (orange cloud).
@@ -71,19 +71,19 @@ From a terminal:
 
 ```bash
 # DNS should resolve to GitHub (when DNS only) or Cloudflare (when proxied)
-nslookup portfolio.silasnet.win
+nslookup silasnet.win
 
 # Headers and status
-curl -I https://portfolio.silasnet.win
+curl -I https://silasnet.win
 
 # The HTML should contain the portfolio title
-curl -s https://portfolio.silasnet.win | Select-String "Silas"
+curl -s https://silasnet.win | Select-String "Silas"
 ```
 
 Checks:
 
 - `200 OK` on `/` over HTTPS.
-- Valid certificate for `portfolio.silasnet.win`.
+- Valid certificate for `silasnet.win`.
 - A missing path such as `/does-not-exist` renders `public/404.html`.
 - `/og.png` returns a 1200×630 PNG.
 - `/CNAME` is not exposed as a broken page (GitHub consumes it; it is not served as content).
@@ -121,4 +121,4 @@ This is a fallback, not the intended production setup.
 | Redirect loop                              | Cloudflare SSL mode set to Flexible                      | Set SSL/TLS to Full (strict)                        |
 | Blank page / assets 404                    | Built for a subpath or wrong base                        | Rebuild with the correct `VITE_BASE_PATH`           |
 | Old page after deploy                      | Cloudflare/browser cache                                 | Purge Cloudflare cache, hard reload                 |
-| Custom domain resets to old value          | `public/CNAME` changed or removed                        | Restore `portfolio.silasnet.win`, rebuild, redeploy |
+| Custom domain resets to old value          | `public/CNAME` changed or removed                        | Restore `silasnet.win`, rebuild, redeploy |

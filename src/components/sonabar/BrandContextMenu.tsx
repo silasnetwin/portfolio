@@ -4,7 +4,7 @@ import { Check, Copy, Download, ExternalLink, PanelsTopLeft } from 'lucide-react
 import { copyToClipboard } from '@/lib/clipboard'
 
 const wordmarkUrl = '/images/sonabar/brand/sonabar-wordmark.svg'
-const productPageUrl = 'https://portfolio.silasnet.win/sonabar/'
+const productPageUrl = 'https://silasnet.win/sonabar/'
 
 type MenuPoint = { x: number; y: number }
 

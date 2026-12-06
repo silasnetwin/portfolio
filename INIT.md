@@ -6,7 +6,7 @@ living spec; update `README.md` for how the project works today.
 ## Brief
 
 Build a complete, premium personal portfolio for Silas (silasnetwin), deployable as a static site to
-GitHub Pages at `portfolio.silasnet.win`.
+GitHub Pages at `silasnet.win`.
 
 Required sections:
 
@@ -59,7 +59,7 @@ Adopted principles:
 | Email          | Empty                                       | No real address exists; contact shows “Coming soon”     |
 | Project links  | Empty                                       | No public project URLs yet                              |
 | Deploy trigger | Manual `workflow_dispatch`                  | User asked not to deploy automatically                  |
-| Domain         | `portfolio.silasnet.win` via `public/CNAME` | Requested target; Cloudflare-managed DNS                |
+| Domain         | `silasnet.win` via `public/CNAME` | Requested target; Cloudflare-managed DNS                |
 | VAULT status   | Concept                                     | Only a concept exists                                   |
 
 ## Content inventory

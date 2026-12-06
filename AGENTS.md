@@ -5,7 +5,7 @@ Guidance for AI agents and humans working in this repository.
 ## What this project is
 
 A static personal portfolio for **Silas (silasnetwin)**, built with React 19, TypeScript, Vite 8 and
-Tailwind CSS 4. It targets `https://portfolio.silasnet.win` on GitHub Pages. There is no backend.
+Tailwind CSS 4. It targets `https://silasnet.win` on GitHub Pages. There is no backend.
 
 ## Hard rules
 
@@ -100,6 +100,6 @@ Run at least `npm run lint`, `npm run typecheck` and `npm run build` before repo
 
 - Workflow: `.github/workflows/deploy.yml`, runs on pushes to `main` and via `workflow_dispatch`.
 - Do not change Cloudflare DNS or repository settings yourself without explicit approval.
-- `public/CNAME` must stay `portfolio.silasnet.win` while that domain is the target.
+- `public/CNAME` must stay `silasnet.win` while that domain is the target.
 - If the site is ever served from a project subpath, build with `VITE_BASE_PATH=/portfolio/` and
   adjust `CNAME`, canonical, OG and sitemap URLs accordingly.
