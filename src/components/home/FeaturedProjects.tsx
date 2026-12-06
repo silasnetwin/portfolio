@@ -91,7 +91,7 @@ export function FeaturedProjects() {
                           )}
                           {visual && screenshot && (
                             <div className={`relative flex h-full w-full items-center ${wideScreenshot ? 'justify-end p-4 sm:p-6 lg:py-8 lg:pr-0 lg:pl-6' : 'justify-center p-8 sm:p-10'}`}>
-                              <div className={`absolute inset-0 ${wideScreenshot ? 'bg-[radial-gradient(circle_at_70%_40%,rgba(120,140,255,0.14),transparent_48%)]' : 'bg-[radial-gradient(circle_at_50%_35%,rgba(45,160,120,0.12),transparent_45%)]'}`} aria-hidden="true" />
+                              {!wideScreenshot && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,160,120,0.12),transparent_45%)]" aria-hidden="true" />}
                               <img
                                 src={visual.src}
                                 alt={visual.alt}
