@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight, Check, Copy, ExternalLink } from 'lucide-react'
 
 import { copyToClipboard } from '@/lib/clipboard'
-import { BrandContextMenu } from '@/components/sonabar/BrandContextMenu'
+import { ProjectBrandMenu } from '@/components/project/ProjectBrandMenu'
+import { projects } from '@/data/projects'
 
 const mascot = '/images/sonabar/brand/mascot.png'
 const mascotIcon = '/images/sonabar/brand/mascot-icon.png'
@@ -37,10 +38,11 @@ const assets: BrandAsset[] = [
 ]
 
 function BrandHeader() {
+  const sonabar = projects.find((p) => p.slug === 'sonabar')
   return (
     <header className="border-b border-line">
       <div className="shell-wide flex min-h-[4.75rem] flex-wrap items-center justify-between gap-4 py-3">
-        <BrandContextMenu />
+        {sonabar && <ProjectBrandMenu project={sonabar} />}
         <nav aria-label="Brand Kit Navigation" className="order-3 flex w-full items-center gap-x-5 gap-y-2 overflow-x-auto text-sm text-muted sm:order-none sm:w-auto sm:gap-6">
           <a className="whitespace-nowrap transition-colors hover:text-ink" href="#logos">Logos</a>
           <a className="whitespace-nowrap transition-colors hover:text-ink" href="#colors">Colors</a>

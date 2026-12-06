@@ -22,6 +22,20 @@ export interface ProductSection {
   visual?: ProjectVisual
 }
 
+export interface ProjectBrand {
+  iconSrc: string
+  iconAlt: string
+  wordmark?: string
+  /** The canonical product page URL opened by "Open New Tab" in the project menu. */
+  productUrl: string
+  /** Optional SonaBar-style brand assets. */
+  wordmarkSvgSrc?: string
+  brandKitHref?: string
+  githubUrl?: string
+  downloadUrl?: string
+  releaseUrl?: string
+}
+
 export interface Project {
   slug: string
   name: string
@@ -35,6 +49,7 @@ export interface Project {
   tech: string[]
   links: ProjectLink[]
   cardVisual?: ProjectVisual
+  brand?: ProjectBrand
   productPage?: {
     path: string
     eyebrow: string
@@ -77,6 +92,15 @@ export const projects: Project[] = [
       alt: 'SonaBar Desktop-App',
       width: 1200,
       height: 750,
+    },
+    brand: {
+      iconSrc: '/images/sonabar/brand/mascot-icon.png',
+      iconAlt: 'SonaBar',
+      wordmark: 'SonaBar',
+      productUrl: 'https://silasnet.win/sonabar/',
+      wordmarkSvgSrc: '/images/sonabar/brand/sonabar-wordmark.svg',
+      brandKitHref: '/sonabar/brand/',
+      githubUrl: 'https://github.com/silasnetwin/SonaBar',
     },
     productPage: {
       path: '/sonabar/',
@@ -200,25 +224,34 @@ export const projects: Project[] = [
         external: true,
       },
       {
-        label: 'Download',
+        label: 'Download für Windows',
         href: 'https://github.com/silasnetwin/CrispShot/releases/download/v1.0.0/CrispShot.exe',
         external: true,
       },
     ],
     cardVisual: {
-      src: '/images/crispshot/logo.png',
-      alt: 'CrispShot App-Icon',
-      width: 1024,
-      height: 1024,
+      src: '/images/crispshot/screenshots/crispshot-editor.png',
+      alt: 'CrispShot Editor-Overlay mit Auswahl und Werkzeugleiste',
+      width: 1400,
+      height: 820,
+    },
+    brand: {
+      iconSrc: '/images/crispshot/logo.png',
+      iconAlt: 'CrispShot',
+      wordmark: 'CrispShot',
+      productUrl: 'https://silasnet.win/crispshot/',
+      githubUrl: 'https://github.com/silasnetwin/CrispShot',
+      downloadUrl: 'https://github.com/silasnetwin/CrispShot/releases/download/v1.0.0/CrispShot.exe',
+      releaseUrl: 'https://github.com/silasnetwin/CrispShot/releases/tag/v1.0.0',
     },
     productPage: {
       path: '/crispshot/',
       eyebrow: 'Windows Utility',
-      headline: 'Your screenshot workflow, reimagined.',
+      headline: 'Screenshots. Refined.',
       intro:
         'CrispShot ist ein schnelles, leichtgewichtiges Screenshot- und Annotation-Tool für Windows. Erfassen, markieren, OCR auslesen — ohne Cloud-Zwang.',
       primaryCta: {
-        label: 'Download',
+        label: 'Download für Windows',
         href: 'https://github.com/silasnetwin/CrispShot/releases/download/v1.0.0/CrispShot.exe',
         external: true,
       },
@@ -286,17 +319,150 @@ export const projects: Project[] = [
         },
       ],
       facts: [
-        { label: 'Plattform', value: 'Windows' },
+        { label: 'Plattform', value: 'Windows 10/11' },
+        { label: 'Version', value: 'v1.0.0' },
+        { label: 'Lizenz', value: 'MIT' },
         { label: 'Technik', value: 'C# / .NET 10 / Windows Forms' },
         { label: 'APIs', value: 'Win32 API, WinRT, Windows.Media.Ocr' },
-        { label: 'Lizenz', value: 'MIT' },
-        { label: 'Version', value: 'v1.0.0' },
+        { label: 'Verteilung', value: 'Windows Executable (.exe)' },
       ],
       privacyNote:
         'OCR und Screenshot-Verarbeitung laufen lokal auf deinem Windows-Gerät. CrispShot benötigt dafür keinen Cloud-Dienst.',
       closingTitle: 'Capture. Annotate. Done.',
       closingText:
         'CrispShot ist ein kleines, natives Windows-Tool für den Screenshot-Workflow — schnell, direkt und lokal.',
+    },
+  },
+  {
+    slug: 'crispdock',
+    name: 'CrispDock',
+    category: 'Windows Utility',
+    status: 'active',
+    statusLabel: 'v1.0.0',
+    tagline: 'Collect. Drag. Drop.',
+    summary:
+      'A lightweight, ultra-fast floating drag-and-drop shelf for Windows 11. Collect files, images, and links in one place before moving them together.',
+    featured: true,
+    published: true,
+    tech: ['C#', 'WinForms', '.NET 10', 'Win32 API', 'Windows 10/11'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispDock',
+        external: true,
+      },
+      {
+        label: 'Download',
+        href: 'https://github.com/silasnetwin/CrispDock/releases/download/v1.0.0/CrispDock.exe',
+        external: true,
+      },
+    ],
+    cardVisual: {
+      src: '/images/crispdock/screenshots/shelf-files.png',
+      alt: 'CrispDock Shelf mit gesammelten Dateien',
+      width: 320,
+      height: 360,
+    },
+    brand: {
+      iconSrc: '/images/crispdock/logo.png',
+      iconAlt: 'CrispDock',
+      wordmark: 'CrispDock',
+      productUrl: 'https://silasnet.win/crispdock/',
+      githubUrl: 'https://github.com/silasnetwin/CrispDock',
+      downloadUrl: 'https://github.com/silasnetwin/CrispDock/releases/download/v1.0.0/CrispDock.exe',
+      releaseUrl: 'https://github.com/silasnetwin/CrispDock/releases/tag/v1.0.0',
+    },
+    productPage: {
+      path: '/crispdock/',
+      eyebrow: 'Windows Utility',
+      headline: 'Your files. One place.',
+      intro:
+        'CrispDock ist eine leichte, native Windows-Shelf-App. Sammle Dateien, Ordner, Bilder und Links an einem schwebenden Ort — und ziehe alles gemeinsam weiter.',
+      primaryCta: {
+        label: 'Download für Windows',
+        href: 'https://github.com/silasnetwin/CrispDock/releases/download/v1.0.0/CrispDock.exe',
+        external: true,
+      },
+      secondaryCta: {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispDock',
+        external: true,
+      },
+      heroVisual: {
+        src: '/images/crispdock/screenshots/shelf-files.png',
+        alt: 'CrispDock Shelf mit gesammelten Dateien',
+        width: 320,
+        height: 360,
+      },
+      highlights: [
+        {
+          title: 'Sammeln',
+          description: 'Dateien, Ordner, Bilder oder Links in einem schwebenden Shelf ablegen — statt Fenster hin- und herzuschieben.',
+        },
+        {
+          title: 'Sofort da',
+          description: 'Per Shake-to-Open oder globalem Hotkey erscheint CrispDock genau dann, wenn du es brauchst.',
+        },
+        {
+          title: 'Leicht',
+          description: 'Native WinForms-App für Windows 10/11 mit kleinem Idle-Footprint (~17 MB RAM laut Projekt).',
+        },
+      ],
+      sections: [
+        {
+          id: 'shake',
+          eyebrow: 'Shake-to-Open',
+          title: 'Schütteln. Shelf erscheint.',
+          description:
+            'Ein schneller Links-Rechts-Shake bei gehaltener linker Maustaste öffnet das Shelf direkt am Cursor. Die Erkennung nutzt einen Low-Level-Mouse-Hook (WH_MOUSE_LL) und lässt sich in der Sensitivität anpassen oder deaktivieren.',
+          bullets: ['Shake-Geste während des Ziehens', 'Einstellbare Sensitivität', 'Optional nur per Hotkey'],
+        },
+        {
+          id: 'shelf',
+          eyebrow: 'Floating Shelf',
+          title: 'Ein Ort für alles, was du gerade bewegst.',
+          description:
+            'Das kompakte, randlose Shelf bleibt im Vordergrund und nimmt Dateien, Ordner, Bilder (als temporäre PNGs) sowie Text oder URLs auf. Jeder Eintrag zeigt Icon, Name, Größe/Typ und kann einzeln entfernt werden.',
+          bullets: ['Dateien, Ordner, Bilder, Text und URLs', 'Klare Item-Karten mit Windows-Icons', 'Einzeln entfernen oder alles leeren'],
+        },
+        {
+          id: 'workflow',
+          eyebrow: 'Drag & Drop',
+          title: 'Sammeln jetzt. Ablegen später.',
+          description:
+            'Ziehe alles gesammelt mit „Alle ziehen“ in einen anderen Ordner oder eine App — oder ziehe einzelne Items direkt heraus. Nach dem Ablegen kann sich das Shelf optional automatisch schließen.',
+          bullets: ['„Alle ziehen“ für den kompletten Inhalt', 'Einzelne Items per Drag herausziehen', 'Optionales Auto-Close nach Drag-out'],
+        },
+        {
+          id: 'zip',
+          eyebrow: 'One-click ZIP',
+          title: 'Alles als ZIP, sofort bereit.',
+          description:
+            'Mit einem Klick packt CrispDock den aktuellen Shelf-Inhalt in eine ZIP-Datei, die direkt weitergezogen werden kann — praktisch für schnelle Übergaben oder Uploads.',
+          bullets: ['Ein Klick zu einer ZIP-Datei', 'ZIP direkt weiterziehen', 'Temporäre Dateien werden aufgeräumt'],
+        },
+        {
+          id: 'shortcut',
+          eyebrow: 'Global Shortcut',
+          title: 'Per Hotkey immer griffbereit.',
+          description:
+            'CrispDock lebt im System-Tray und öffnet sich per globalem Hotkey (Standard: Strg + Shift + D, konfigurierbar). Einstellungen werden lokal in %AppData%\\CrispDock\\settings.json gespeichert.',
+          bullets: ['Globaler Hotkey (Standard Strg + Shift + D)', 'Tray-Menü und Doppelklick', 'Lokale Einstellungen, optionaler Autostart'],
+        },
+      ],
+      facts: [
+        { label: 'Plattform', value: 'Windows 10/11' },
+        { label: 'Version', value: 'v1.0.0' },
+        { label: 'Lizenz', value: 'MIT' },
+        { label: 'Technik', value: 'C# / WinForms / .NET 10' },
+        { label: 'RAM', value: '~17 MB idle (laut Projekt)' },
+        { label: 'Verteilung', value: 'Windows Executable (.exe)' },
+      ],
+      privacyNote:
+        'CrispDock speichert Einstellungen lokal in %AppData%\\CrispDock\\settings.json. Temporäre Dateien für abgelegte Bilder/Text/URLs und ZIPs werden beim Entfernen oder Schließen aufgeräumt.',
+      closingTitle: 'Collect anything. Move everything.',
+      closingText:
+        'CrispDock ist ein kleines, natives Windows-Tool für den Drag-and-Drop-Alltag - schnell, unaufdringlich und lokal.',
     },
   },
   // Intern unterstützte Projekte, öffentlich aktuell nicht angezeigt.

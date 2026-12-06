@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
 import { Logo } from '@/components/ui/Logo'
-import { BrandContextMenu } from '@/components/sonabar/BrandContextMenu'
+import { ProjectBrandMenu } from '@/components/project/ProjectBrandMenu'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { projects } from '@/data/projects'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
 
-export function Header({ productBrand = false }: { productBrand?: boolean }) {
+export function Header({ projectSlug }: { projectSlug?: string }) {
+  const project = projectSlug ? projects.find((p) => p.slug === projectSlug) : undefined
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -51,8 +53,8 @@ export function Header({ productBrand = false }: { productBrand?: boolean }) {
               : 'border-transparent bg-transparent',
           )}
         >
-          {productBrand ? (
-            <BrandContextMenu />
+          {project?.brand ? (
+            <ProjectBrandMenu project={project} />
           ) : (
             <a href="/" aria-label="silasnetwin Startseite" className="inline-flex items-center gap-2 text-ink">
               <Logo className="size-16 sm:size-[4.5rem]" />

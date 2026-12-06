@@ -17,6 +17,7 @@ export const site = {
   nav: [
     { label: 'SonaBar', href: '/sonabar/' },
     { label: 'CrispShot', href: '/crispshot/' },
+    { label: 'CrispDock', href: '/crispdock/' },
     { label: 'Über mich', href: '/#ueber-mich' },
     { label: 'GitHub', href: 'https://github.com/silasnetwin', external: true },
   ] satisfies NavItem[],

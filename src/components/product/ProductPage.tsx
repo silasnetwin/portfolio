@@ -11,6 +11,7 @@ export function ProductPage({
   extraCta,
 }: {
   project: Project
+  /** When true, the header shows the project's own brand menu (logo + context menu). */
   productBrand?: boolean
   extraCta?: { label: string; href: string }
 }) {
@@ -20,7 +21,7 @@ export function ProductPage({
 
   return (
     <>
-      <Header productBrand={productBrand} />
+      <Header projectSlug={productBrand ? project.slug : undefined} />
       <main id="main-content">
         <section className="pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-44 lg:pb-24">
           <div className="shell-wide">

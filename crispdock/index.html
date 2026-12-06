@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F5F7" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#141416' : '#F5F5F7');
+        } catch {}
+      })();
+    </script>
+    <meta name="author" content="Silas" />
+    <meta name="robots" content="index, follow" />
+
+    <title>CrispDock - Floating Drag-and-Drop Shelf für Windows | Silas</title>
+    <meta
+      name="description"
+      content="CrispDock ist eine leichte, native Windows-Shelf-App. Sammle Dateien, Bilder und Links an einem schwebenden Ort und ziehe alles gemeinsam weiter."
+    />
+    <link rel="canonical" href="https://silasnet.win/crispdock/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Silas - Portfolio" />
+    <meta property="og:title" content="CrispDock - Floating Drag-and-Drop Shelf für Windows" />
+    <meta property="og:description" content="Collect anything. Move everything. CrispDock makes drag and drop feel effortless." />
+    <meta property="og:url" content="https://silasnet.win/crispdock/" />
+    <meta property="og:image" content="https://silasnet.win/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CrispDock - Floating Drag-and-Drop Shelf für Windows." />
+    <meta property="og:locale" content="de_DE" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CrispDock - Floating Drag-and-Drop Shelf für Windows" />
+    <meta name="twitter:description" content="Collect anything. Move everything. CrispDock makes drag and drop feel effortless." />
+    <meta name="twitter:image" content="https://silasnet.win/og.png" />
+
+    <link rel="icon" href="/icons/mascot-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/mascot-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "CrispDock",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10/11",
+        "description": "A lightweight, ultra-fast floating drag-and-drop shelf for Windows 11. Collect files, images, and links in one place before moving them together.",
+        "url": "https://silasnet.win/crispdock/",
+        "downloadUrl": "https://github.com/silasnetwin/CrispDock/releases/download/v1.0.0/CrispDock.exe",
+        "softwareVersion": "1.0.0",
+        "author": {
+          "@type": "Person",
+          "name": "Silas",
+          "alternateName": "silasnetwin",
+          "url": "https://silasnet.win/"
+        },
+        "sameAs": ["https://github.com/silasnetwin/CrispDock"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/entries/crispdock.tsx"></script>
+  </body>
+</html>
