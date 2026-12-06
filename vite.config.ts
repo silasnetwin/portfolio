@@ -26,6 +26,7 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         sonabar: resolve(root, 'sonabar/index.html'),
         sonabarBrand: resolve(root, 'sonabar/brand/index.html'),
+        crispshot: resolve(root, 'crispshot/index.html'),
       },
     },
   },

@@ -20,11 +20,11 @@ export function HomeHero() {
 
       <div className="mt-12 flex justify-center">
         <a
-          href="#sonabar"
+          href="#projekte"
           className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-ink hover:border-line-strong"
         >
           <span className="inline-block size-1.5 rounded-full bg-ink" aria-hidden="true" />
-          SonaBar
+          Projekte
           <ArrowDown size={14} aria-hidden="true" />
         </a>
       </div>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F5F7" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#141416' : '#F5F5F7');
+        } catch {}
+      })();
+    </script>
+    <meta name="author" content="Silas" />
+    <meta name="robots" content="index, follow" />
+
+    <title>CrispShot - Windows Screenshot & Annotation Tool | Silas</title>
+    <meta
+      name="description"
+      content="CrispShot ist ein schnelles, leichtgewichtiges Screenshot- und Annotation-Tool für Windows mit lokalem OCR, gebaut in C# und .NET 10."
+    />
+    <link rel="canonical" href="https://portfolio.silasnet.win/crispshot/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Silas - Portfolio" />
+    <meta property="og:title" content="CrispShot - Windows Screenshot & Annotation Tool" />
+    <meta
+      property="og:description"
+      content="Schnelles Windows-Screenshot-Tool mit Annotation und lokalem OCR. Open Source, C# / .NET 10."
+    />
+    <meta property="og:url" content="https://portfolio.silasnet.win/crispshot/" />
+    <meta property="og:image" content="https://portfolio.silasnet.win/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CrispShot - Windows Screenshot & Annotation Tool." />
+    <meta property="og:locale" content="de_DE" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CrispShot - Windows Screenshot & Annotation Tool" />
+    <meta
+      name="twitter:description"
+      content="Schnelles Windows-Screenshot-Tool mit Annotation und lokalem OCR. Open Source, C# / .NET 10."
+    />
+    <meta name="twitter:image" content="https://portfolio.silasnet.win/og.png" />
+
+    <link rel="icon" href="/icons/mascot-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/mascot-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "CrispShot",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows",
+        "description": "An ultra-fast, lightweight Windows screenshot and annotation tool with offline OCR, built in C# and .NET 10.",
+        "url": "https://portfolio.silasnet.win/crispshot/",
+        "downloadUrl": "https://github.com/silasnetwin/CrispShot/releases/download/v1.0.0/CrispShot.exe",
+        "softwareVersion": "1.0.0",
+        "author": {
+          "@type": "Person",
+          "name": "Silas",
+          "alternateName": "silasnetwin",
+          "url": "https://portfolio.silasnet.win/"
+        },
+        "sameAs": ["https://github.com/silasnetwin/CrispShot"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/entries/crispshot.tsx"></script>
+  </body>
+</html>

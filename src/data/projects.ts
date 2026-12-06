@@ -181,6 +181,124 @@ export const projects: Project[] = [
         'SonaBar ist mein aktuelles Fokusprojekt — eine native Windows-App für ruhige, lokale Spracheingabe.',
     },
   },
+  {
+    slug: 'crispshot',
+    name: 'CrispShot',
+    category: 'Windows Utility',
+    status: 'active',
+    statusLabel: 'v1.0.0',
+    tagline: 'Your screenshot workflow, reimagined.',
+    summary:
+      'An ultra-fast, lightweight Windows screenshot and annotation tool with offline OCR, built in C# and .NET 10.',
+    featured: true,
+    published: true,
+    tech: ['C#', '.NET 10', 'Windows Forms', 'Win32 API', 'WinRT', 'Windows.Media.Ocr', 'JSON'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispShot',
+        external: true,
+      },
+      {
+        label: 'Download',
+        href: 'https://github.com/silasnetwin/CrispShot/releases/download/v1.0.0/CrispShot.exe',
+        external: true,
+      },
+    ],
+    cardVisual: {
+      src: '/images/crispshot/logo.png',
+      alt: 'CrispShot App-Icon',
+      width: 1024,
+      height: 1024,
+    },
+    productPage: {
+      path: '/crispshot/',
+      eyebrow: 'Windows Utility',
+      headline: 'Your screenshot workflow, reimagined.',
+      intro:
+        'CrispShot ist ein schnelles, leichtgewichtiges Screenshot- und Annotation-Tool für Windows. Erfassen, markieren, OCR auslesen — ohne Cloud-Zwang.',
+      primaryCta: {
+        label: 'Download',
+        href: 'https://github.com/silasnetwin/CrispShot/releases/download/v1.0.0/CrispShot.exe',
+        external: true,
+      },
+      secondaryCta: {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispShot',
+        external: true,
+      },
+      heroVisual: {
+        src: '/images/crispshot/logo.png',
+        alt: 'CrispShot Logo',
+        width: 1024,
+        height: 1024,
+      },
+      highlights: [
+        {
+          title: 'Schnell',
+          description: 'Globaler Hotkey, sofortige Auswahl und ein direkter Workflow zurück in die Zwischenablage.',
+        },
+        {
+          title: 'Leicht',
+          description: 'Native Windows-App mit minimalem Idle-Speicherbedarf (ca. 15–25 MB laut Entwicklungs-Messungen).',
+        },
+        {
+          title: 'Offline',
+          description: 'OCR läuft lokal über Windows.Media.Ocr — ohne Cloud-Service.',
+        },
+      ],
+      sections: [
+        {
+          id: 'capture',
+          eyebrow: 'Capture',
+          title: 'Präzise auswählen. Sofort erfassen.',
+          description:
+            'Rechteck-Auswahl mit acht Resize-Handles, Freiform-Auswahl mit transparentem PNG-Export, Fensterauswahl mit korrekten Grenzen und Vollbild-Capture — auch auf mehreren Monitoren.',
+          bullets: [
+            'Bereich, Fenster oder Vollbild erfassen',
+            'Freiform-Auswahl mit transparentem PNG-Export',
+            'Mehrere Monitore und gemischte DPI-Setups',
+          ],
+        },
+        {
+          id: 'editor',
+          eyebrow: 'Editor',
+          title: 'Markieren, ohne umzuschalten.',
+          description:
+            'Freihand-Stift, Pfeile, Rechtecke, Pixelate für sensible Stellen und editierbare Text-Annotationen. Vier Farben, drei Strichstärken und Undo halten den Editor kompakt.',
+          bullets: ['Stift, Pfeil, Rechteck, Pixelate, Text', 'Vier Farben und drei Strichstärken', 'Undo für schnelle Korrekturen'],
+        },
+        {
+          id: 'ocr',
+          eyebrow: 'OCR',
+          title: 'Text erkennen. Lokal.',
+          description:
+            'CrispShot nutzt Windows.Media.Ocr, um Text lokal zu erkennen und direkt in die Zwischenablage zu kopieren. Kein Cloud-Dienst nötig.',
+          bullets: ['Offline-Texterkennung über Windows.Media.Ocr', 'Ergebnis direkt in der Zwischenablage'],
+        },
+        {
+          id: 'workflow',
+          eyebrow: 'Workflow',
+          title: 'Im Tray bereit, wenn du es bist.',
+          description:
+            'Win + Shift + S, Instant-QuickCopy, Enter zum Kopieren, Strg + S zum Speichern als PNG. Konfigurierbarer Speicherordner, optionaler Windows-Start und Tray-Integration.',
+          bullets: ['Globaler Hotkey Win + Shift + S', 'Schnellkopie oder Speichern als PNG', 'Tray-Integration und optionaler Autostart'],
+        },
+      ],
+      facts: [
+        { label: 'Plattform', value: 'Windows' },
+        { label: 'Technik', value: 'C# / .NET 10 / Windows Forms' },
+        { label: 'APIs', value: 'Win32 API, WinRT, Windows.Media.Ocr' },
+        { label: 'Lizenz', value: 'MIT' },
+        { label: 'Version', value: 'v1.0.0' },
+      ],
+      privacyNote:
+        'OCR und Screenshot-Verarbeitung laufen lokal auf deinem Windows-Gerät. CrispShot benötigt dafür keinen Cloud-Dienst.',
+      closingTitle: 'Capture. Annotate. Done.',
+      closingText:
+        'CrispShot ist ein kleines, natives Windows-Tool für den Screenshot-Workflow — schnell, direkt und lokal.',
+    },
+  },
   // Intern unterstützte Projekte, öffentlich aktuell nicht angezeigt.
   {
     slug: 'clover-valley',

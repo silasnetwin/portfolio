@@ -1,7 +1,7 @@
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { HomeHero } from '@/components/home/HomeHero'
-import { FeaturedSonaBar } from '@/components/home/FeaturedSonaBar'
+import { FeaturedProjects } from '@/components/home/FeaturedProjects'
 import { AboutSection } from '@/components/home/AboutSection'
 
 export function HomePage() {
@@ -10,7 +10,7 @@ export function HomePage() {
       <Header />
       <main id="main-content">
         <HomeHero />
-        <FeaturedSonaBar />
+        <FeaturedProjects />
         <AboutSection />
       </main>
       <Footer />
