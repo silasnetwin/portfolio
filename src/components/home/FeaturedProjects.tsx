@@ -140,7 +140,9 @@ export function FeaturedProjects() {
                                     ? 'Capture, annotate and extract text locally on Windows.'
                                     : project.name === 'CrispDock'
                                       ? 'A floating shelf for files, images, links and quick ZIP handoff.'
-                                      : project.summary}
+                                      : project.name === 'CrispRun'
+                                        ? 'Search apps, calculate, convert, and run system commands instantly.'
+                                        : project.summary}
                                 </p>
                               </div>
 
@@ -149,7 +151,9 @@ export function FeaturedProjects() {
                                   ? ['Capture', 'Annotate', 'Offline OCR', 'QuickCopy']
                                   : project.name === 'CrispDock'
                                     ? ['Shake-to-Open', 'Floating Shelf', 'Drag & Drop', 'One-click ZIP']
-                                    : project.tech.slice(0, 4)
+                                    : project.name === 'CrispRun'
+                                      ? ['App Search', 'Calculator', 'Converter', 'System Commands']
+                                      : project.tech.slice(0, 4)
                                 ).map((t) => (
                                   <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.7rem] text-white/68">
                                     {t}

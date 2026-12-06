@@ -465,6 +465,121 @@ export const projects: Project[] = [
         'CrispDock ist ein kleines, natives Windows-Tool für den Drag-and-Drop-Alltag - schnell, unaufdringlich und lokal.',
     },
   },
+  {
+    slug: 'crisprun',
+    name: 'CrispRun',
+    category: 'Windows Utility',
+    status: 'active',
+    statusLabel: 'v1.0.0',
+    tagline: 'A faster way to use Windows.',
+    summary:
+      'A lightweight Windows 11 launcher that brings app search, calculations, conversions and system commands into one instant interface.',
+    featured: true,
+    published: true,
+    tech: ['C#', '.NET 10', 'Windows Forms', 'Win32 API'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispRun',
+        external: true,
+      },
+      {
+        label: 'Download',
+        href: 'https://github.com/silasnetwin/CrispRun/releases/download/v1.0.0/CrispRun.exe',
+        external: true,
+      },
+    ],
+    cardVisual: {
+      src: '/images/crisprun/logo.png',
+      alt: 'CrispRun logo',
+      width: 256,
+      height: 256,
+    },
+    brand: {
+      iconSrc: '/images/crisprun/logo.png',
+      iconAlt: 'CrispRun',
+      wordmark: 'CrispRun',
+      productUrl: 'https://silasnet.win/crisprun/',
+      githubUrl: 'https://github.com/silasnetwin/CrispRun',
+      downloadUrl: 'https://github.com/silasnetwin/CrispRun/releases/download/v1.0.0/CrispRun.exe',
+      releaseUrl: 'https://github.com/silasnetwin/CrispRun/releases/tag/v1.0.0',
+    },
+    productPage: {
+      path: '/crisprun/',
+      eyebrow: 'Windows Utility',
+      headline: 'A faster way to use Windows.',
+      intro:
+        'A lightweight Windows 11 launcher that brings app search, calculations, conversions and system commands into one instant interface.',
+      primaryCta: {
+        label: 'Download for Windows',
+        href: 'https://github.com/silasnetwin/CrispRun/releases/download/v1.0.0/CrispRun.exe',
+        external: true,
+      },
+      secondaryCta: {
+        label: 'View on GitHub',
+        href: 'https://github.com/silasnetwin/CrispRun',
+        external: true,
+      },
+      heroVisual: {
+        src: '/images/crisprun/logo.png',
+        alt: 'CrispRun logo',
+        width: 256,
+        height: 256,
+      },
+      highlights: [
+        { title: 'Instant', description: 'Global hotkey, fast launcher bar, and results as you type.' },
+        { title: 'Native', description: 'Built with C# and Windows Forms — no Electron, no WebView2.' },
+        { title: 'Local-first', description: 'Calculator and unit conversion run locally; exchange rates are cached daily.' },
+      ],
+      sections: [
+        {
+          id: 'search',
+          eyebrow: 'Search everything',
+          title: 'Find apps. Fast.',
+          description:
+            'CrispRun indexes installed applications and Start Menu entries in the background, with real icons, fuzzy matching, and frequency ranking.',
+          bullets: ['Installed apps and Start Menu entries', 'Fuzzy matching and frequency ranking', 'Real app icons'],
+        },
+        {
+          id: 'calculate',
+          eyebrow: 'Calculate instantly',
+          title: 'Math, right in the launcher.',
+          description:
+            'Type a calculation directly and get the answer as a top result. Supports operators, parentheses, and common functions.',
+          bullets: ['+ - * / ^ % and parentheses', 'Functions like sqrt, sin, cos, tan, log, ln', 'Copy result with Ctrl + C'],
+        },
+        {
+          id: 'convert',
+          eyebrow: 'Convert anything',
+          title: 'Units and currencies, without context switching.',
+          description:
+            'Convert units offline and currencies with a daily cached rate feed. CrispRun keeps the result ready to copy.',
+          bullets: ['Units like km, kg, C/F, MB/GB, hours/minutes', 'Currency conversion with daily cached rates', 'Works offline after the first rate fetch'],
+        },
+        {
+          id: 'system',
+          eyebrow: 'Control Windows',
+          title: 'Useful system commands, one keystroke away.',
+          description:
+            'Run common Windows actions directly from the launcher, including lock, sleep, shutdown, restart, IP copy, and index reload.',
+          bullets: ['Lock, sleep, restart, shut down', 'Show/copy local IP, empty recycle bin', 'Open settings or reload the app index'],
+        },
+      ],
+      facts: [
+        { label: 'Platform', value: 'Windows 11' },
+        { label: 'Version', value: 'v1.0.0' },
+        { label: 'License', value: 'MIT' },
+        { label: 'Tech', value: 'C# / .NET 10 / Windows Forms' },
+        { label: 'Hotkey', value: 'Ctrl + Space (configurable)' },
+        { label: 'Distribution', value: 'Windows Executable (.exe)' },
+      ],
+      privacyNote:
+        'CrispRun stores settings locally in %AppData%\\CrispRun\\settings.json. Currency rates are cached locally in %AppData%\\CrispRun\\rates.json; calculator and unit conversion run locally.',
+      closingTitle: 'A faster way to use Windows.',
+      closingText:
+        'CrispRun is a native Windows launcher built for speed: search, calculate, convert, and run commands from one interface.',
+    },
+  },
   // Intern unterstützte Projekte, öffentlich aktuell nicht angezeigt.
   {
     slug: 'clover-valley',

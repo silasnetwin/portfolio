@@ -28,6 +28,7 @@ export default defineConfig({
         sonabarBrand: resolve(root, 'sonabar/brand/index.html'),
         crispshot: resolve(root, 'crispshot/index.html'),
         crispdock: resolve(root, 'crispdock/index.html'),
+        crisprun: resolve(root, 'crisprun/index.html'),
       },
     },
   },
