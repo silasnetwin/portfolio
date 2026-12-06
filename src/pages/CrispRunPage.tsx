@@ -50,53 +50,21 @@ const features = [
 
 function LauncherPreview() {
   return (
-    <div className="mx-auto w-full max-w-[42rem]" aria-label="Illustrative CrispRun launcher preview">
-      <div className="rounded-[1.4rem] border border-white/10 bg-[#141820] p-3 shadow-[0_28px_90px_rgba(0,0,0,0.38)] sm:p-4">
-        <div className="rounded-[1rem] border border-[#2A3447] bg-[#171c25]">
-          <div className="flex items-center gap-3 border-b border-[#2A3447] px-4 py-4 sm:px-5">
-            <Search size={18} className="shrink-0 text-[#7f8ca3]" aria-hidden="true" />
-            <div className="flex-1 text-[0.98rem] text-[#dbe4f2] sm:text-[1.05rem]">
-              <span>145 * 19 + 42</span>
-              <span className="ml-0.5 inline-block h-[1.1em] w-px translate-y-[2px] bg-[#6dd8ea] align-middle" aria-hidden="true" />
-            </div>
-            <span className="hidden rounded-md border border-[#2A3447] px-2 py-1 text-[0.65rem] font-medium tracking-[0.02em] text-[#8b97ab] sm:inline-flex">Ctrl + Space</span>
-          </div>
-
-          <div className="p-2">
-            <div className="flex items-center gap-3 rounded-[0.8rem] bg-[#223047] px-3 py-3 sm:px-4">
-              <div className="flex size-9 items-center justify-center rounded-[0.7rem] bg-[#1a7f93]/25 text-[#6dd8ea] ring-1 ring-[#6dd8ea]/20">
-                <Calculator size={17} aria-hidden="true" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[0.95rem] font-medium text-[#eef4ff]">2797</p>
-                <p className="mt-0.5 text-xs text-[#8ea0b8]">Calculator result · Copy with Ctrl + C</p>
-              </div>
-              <span className="text-[0.68rem] text-[#7f8ca3]">Enter</span>
-            </div>
-
-            {[
-              { icon: Search, title: 'Visual Studio Code', meta: 'Application', muted: true },
-              { icon: Terminal, title: 'Lock', meta: 'System command', muted: true },
-              { icon: Globe, title: 'Search Google for “145 * 19 + 42”', meta: 'Web quick search', muted: true },
-            ].map((item) => {
-              const Icon = item.icon
-              return (
-                <div key={item.title} className="flex items-center gap-3 rounded-[0.8rem] px-3 py-3 sm:px-4">
-                  <div className="flex size-9 items-center justify-center rounded-[0.7rem] bg-[#202938] text-[#8ea0b8] ring-1 ring-[#2A3447]">
-                    <Icon size={16} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className={`truncate text-[0.92rem] ${item.muted ? 'text-[#c7d3e3]' : 'text-[#eef4ff]'}`}>{item.title}</p>
-                    <p className="mt-0.5 text-xs text-[#7f8ca3]">{item.meta}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
+    <div className="mx-auto w-full max-w-[48rem]">
+      <div className="overflow-hidden rounded-[1.5rem] border border-line bg-[#141820] shadow-[0_28px_90px_rgba(0,0,0,0.24)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.42)]">
+        <img
+          src="/images/crisprun/screenshots/crisprun-preview.png"
+          alt="CrispRun launcher UI showing a calculator result and search results"
+          width={1400}
+          height={720}
+          className="w-full"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
       </div>
       <p className="mt-4 text-center text-xs leading-relaxed text-soft">
-        Illustrative UI preview based on documented CrispRun features. No real screenshot available in the repository.
+        Real CrispRun launcher UI (demo capture from the real Windows app).
       </p>
     </div>
   )

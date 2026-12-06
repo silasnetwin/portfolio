@@ -490,10 +490,10 @@ export const projects: Project[] = [
       },
     ],
     cardVisual: {
-      src: '/images/crisprun/logo.png',
-      alt: 'CrispRun logo',
-      width: 256,
-      height: 256,
+      src: '/images/crisprun/screenshots/crisprun-preview.png',
+      alt: 'CrispRun launcher UI showing calculator result',
+      width: 1400,
+      height: 720,
     },
     brand: {
       iconSrc: '/images/crisprun/logo.png',
@@ -521,10 +521,10 @@ export const projects: Project[] = [
         external: true,
       },
       heroVisual: {
-        src: '/images/crisprun/logo.png',
-        alt: 'CrispRun logo',
-        width: 256,
-        height: 256,
+        src: '/images/crisprun/screenshots/crisprun-preview.png',
+        alt: 'CrispRun launcher UI showing calculator result',
+        width: 1400,
+        height: 720,
       },
       highlights: [
         { title: 'Instant', description: 'Global hotkey, fast launcher bar, and results as you type.' },
