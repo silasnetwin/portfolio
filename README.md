@@ -4,12 +4,14 @@ Persönliches Portfolio von **Silas (silasnetwin)** — eine minimalistische, st
 
 **Live:** [silasnet.win](https://silasnet.win/)
 
+> Fork von [silasnetwin/portfolio](https://github.com/silasnetwin/portfolio).
+
 ## Überblick
 
-- **Homepage** mit zentriertem Hero, großer SonaBar-Featured-Card, kurzem About-Bereich und minimalem Footer.
-- **SonaBar-Produktseite** (`/sonabar/`) mit echten Produkt-Screenshots, Feature-Sektionen, Fakten und Privacy-Hinweis.
+- **Homepage** mit zentriertem Hero, Projekt-Featured-Card, kurzem About-Bereich und minimalem Footer.
+- **Produktseiten** für veröffentlichte Projekte (z. B. `/sonabar/`, `/crispshot/`, `/crispdock/`, `/crisprun/`) mit Screenshots, Feature-Sektionen, Fakten und Privacy-Hinweis.
 - **Light/Dark Mode** mit Theme-Toggle, `localStorage`-Persistenz, `prefers-color-scheme`-Fallback und FOUC-Vermeidung.
-- **Statisches MPA-Setup** für GitHub Pages: separate HTML-Einstiege für `/` und `/sonabar/`.
+- **Statisches MPA-Setup** für GitHub Pages: separate HTML-Einstiege für `/` und die Projektseiten.
 - **SEO-Basis**: Seitentitel, Meta-Descriptions, Open Graph, Twitter Cards, Canonical URLs, JSON-LD, Sitemap, robots.txt, 404, Manifest, Favicons.
 
 ## Tech Stack
