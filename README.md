@@ -4,8 +4,6 @@ Persönliches Portfolio von **Silas (silasnetwin)** — eine minimalistische, st
 
 **Live:** [silasnet.win](https://silasnet.win/)
 
-> Fork von [silasnetwin/portfolio](https://github.com/silasnetwin/portfolio).
-
 ## Überblick
 
 - **Homepage** mit zentriertem Hero, Projekt-Featured-Card, kurzem About-Bereich und minimalem Footer.
