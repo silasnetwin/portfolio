@@ -230,10 +230,10 @@ export const projects: Project[] = [
       },
     ],
     cardVisual: {
-      src: '/deckflow-logo.svg',
-      alt: 'DeckFlow Logo',
-      width: 128,
-      height: 128,
+      src: '/images/deckflow/deckflow-preview.png',
+      alt: 'DeckFlow Control Deck UI',
+      width: 1400,
+      height: 900,
     },
     brand: {
       iconSrc: '/deckflow-logo.svg',
