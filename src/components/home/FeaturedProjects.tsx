@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/ui/Reveal'
 import { projects } from '@/data/projects'
 
-const featured = projects.filter((p) => p.published && p.featured).slice(0, 4)
+const featured = projects.filter((p) => p.published && p.featured).slice(0, 5)
 
 export function FeaturedProjects() {
   return (

@@ -17,6 +17,7 @@ export const site = {
   nav: [
     { label: 'SonaBar', href: '/sonabar/' },
     { label: 'CrispShot', href: '/crispshot/' },
+    { label: 'CrispCalc', href: '/crispcalc/' },
     { label: 'CrispDock', href: '/crispdock/' },
     { label: 'CrispRun', href: '/crisprun/' },
     { label: 'Über mich', href: '/#ueber-mich' },

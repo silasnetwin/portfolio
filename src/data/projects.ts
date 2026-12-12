@@ -330,7 +330,98 @@ export const projects: Project[] = [
         'OCR und Screenshot-Verarbeitung laufen lokal auf deinem Windows-Gerät. CrispShot benötigt dafür keinen Cloud-Dienst.',
       closingTitle: 'Capture. Annotate. Done.',
       closingText:
-        'CrispShot ist ein kleines, natives Windows-Tool für den Screenshot-Workflow — schnell, direkt und lokal.',
+        'CrispShot ist ein kleines, natives Windows-Tool für den Screenshot-Workflow - schnell, direkt und lokal.',
+    },
+  },
+  {
+    slug: 'crispcalc',
+    name: 'CrispCalc',
+    category: 'Windows Utility',
+    status: 'active',
+    statusLabel: 'v1.0.0',
+    tagline: 'Rechnen. Ohne Ballast.',
+    summary:
+      'Ein extrem leichtgewichtiger, nativer Windows-11-Taschenrechner in C# / .NET 8 - mit decimal-Engine, Programmierer-Modus, Graphen und 8 Umrechnern.',
+    featured: true,
+    published: true,
+    tech: ['C#', '.NET 8', 'WPF', 'Win32 API', 'DWM'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispCalc',
+        external: true,
+      },
+      {
+        label: 'Download für Windows',
+        href: 'https://github.com/silasnetwin/CrispCalc/releases/download/v1.0.0/CrispCalc-v1.0.0-win-x64-framework-dependent.exe',
+        external: true,
+      },
+    ],
+    cardVisual: {
+      src: '/images/crispcalc/screenshots/standard.png',
+      alt: 'CrispCalc Standardmodus',
+      width: 380,
+      height: 600,
+    },
+    brand: {
+      iconSrc: '/images/crispcalc/logo.png',
+      iconAlt: 'CrispCalc',
+      wordmark: 'CrispCalc',
+      productUrl: 'https://silasnet.win/crispcalc/',
+      githubUrl: 'https://github.com/silasnetwin/CrispCalc',
+      downloadUrl: 'https://github.com/silasnetwin/CrispCalc/releases/download/v1.0.0/CrispCalc-v1.0.0-win-x64-framework-dependent.exe',
+      releaseUrl: 'https://github.com/silasnetwin/CrispCalc/releases/tag/v1.0.0',
+    },
+    productPage: {
+      path: '/crispcalc/',
+      eyebrow: 'Windows Utility',
+      headline: 'Rechnen. Ohne Ballast.',
+      intro:
+        'CrispCalc ist ein nativer Windows-11-Taschenrechner für Tempo und Präzision - ohne UI-Ballast, mit decimal-Engine und echten Power-Modi.',
+      primaryCta: {
+        label: 'Download für Windows (~0,67 MB)',
+        href: 'https://github.com/silasnetwin/CrispCalc/releases/download/v1.0.0/CrispCalc-v1.0.0-win-x64-framework-dependent.exe',
+        external: true,
+      },
+      secondaryCta: {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/CrispCalc',
+        external: true,
+      },
+      heroVisual: {
+        src: '/images/crispcalc/logo.png',
+        alt: 'CrispCalc Logo',
+        width: 256,
+        height: 256,
+      },
+      highlights: [
+        {
+          title: 'Präzise',
+          description: 'Eigener Shunting-Yard-Parser mit decimal-Arithmetik - keine klassischen Gleitkomma-Überraschungen.',
+        },
+        {
+          title: 'Nativ & leicht',
+          description: '~0,67 MB Single-File-EXE (framework-dependent), native WPF-App mit dunklem Fluent-Design.',
+        },
+        {
+          title: 'Mehr als Standard',
+          description: 'Wissenschaftlich, Programmierer, Graph, 8 Umrechner und Datumsrechner in einer App.',
+        },
+      ],
+      sections: [],
+      facts: [
+        { label: 'Plattform', value: 'Windows 10/11' },
+        { label: 'Version', value: 'v1.0.0' },
+        { label: 'Lizenz', value: 'MIT' },
+        { label: 'Technik', value: 'C# / .NET 8 / WPF' },
+        { label: 'Engine', value: 'decimal-Parser (Shunting-Yard)' },
+        { label: 'Verteilung', value: 'Single-File EXE (~0,67 MB)' },
+      ],
+      privacyNote:
+        'CrispCalc speichert Einstellungen lokal in %LocalAppData%\\CrispCalc\\settings.json. Keine Cloud, kein Konto, keine Telemetrie.',
+      closingTitle: 'Rechnen. Ohne Ballast.',
+      closingText:
+        'CrispCalc ist ein kleines, natives Windows-Tool für den Rechner-Alltag - schnell, präzise und lokal.',
     },
   },
   {
