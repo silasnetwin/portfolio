@@ -206,6 +206,45 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'deckflow',
+    name: 'DeckFlow',
+    category: 'Web App / Control Deck',
+    status: 'active',
+    statusLabel: 'v1.1.0',
+    tagline: 'Dein lokales Control-Deck. Offen anpassbar.',
+    summary:
+      'Lokales, extrem anpassbares Control-Deck für PC, Webhooks, Makros und Live-Widgets – inklusive Custom-CSS-Theme-Engine und optionalem ESP32-Touchscreen-Support.',
+    featured: true,
+    published: true,
+    tech: ['Open Source', 'Next.js', 'Custom CSS', 'ESP32 Ready', 'TypeScript'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/silasnetwin/deckflow',
+        external: true,
+      },
+      {
+        label: 'Release v1.1.0',
+        href: 'https://github.com/silasnetwin/deckflow/releases/tag/v1.1.0',
+        external: true,
+      },
+    ],
+    cardVisual: {
+      src: '/deckflow-logo.svg',
+      alt: 'DeckFlow Logo',
+      width: 128,
+      height: 128,
+    },
+    brand: {
+      iconSrc: '/deckflow-logo.svg',
+      iconAlt: 'DeckFlow',
+      wordmark: 'DeckFlow',
+      productUrl: 'https://github.com/silasnetwin/deckflow',
+      githubUrl: 'https://github.com/silasnetwin/deckflow',
+      releaseUrl: 'https://github.com/silasnetwin/deckflow/releases/tag/v1.1.0',
+    },
+  },
+  {
     slug: 'crispshot',
     name: 'CrispShot',
     category: 'Windows Utility',
